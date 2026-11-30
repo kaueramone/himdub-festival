@@ -81,6 +81,7 @@ class LanguagePrefixMiddleware:
 def init_language_selection(app):
     """Country inference only on entry; explicit language links always win."""
     import ipaddress
+    import os
     from pathlib import Path
     from flask import redirect
     reader = None
@@ -98,6 +99,30 @@ def init_language_selection(app):
     spanish = {'ES', 'MX', 'AR', 'BO', 'CL', 'CO', 'CR', 'CU', 'DO', 'EC', 'GQ',
                'GT', 'HN', 'NI', 'PA', 'PE', 'PR', 'PY', 'SV', 'UY', 'VE'}
 
+    def visitor_country():
+        # Presentation only: never use these hints for authentication or rate limits.
+        # Render sits behind Cloudflare; remote_addr can still identify an ingress
+        # proxy. Prefer its original visitor metadata, without changing ProxyFix.
+        on_render=app.config.get('PRODUCTION') and os.environ.get('RENDER')=='true'
+        addresses=[]
+        if on_render:
+            hint=request.headers.get('CF-IPCountry','').upper()
+            if len(hint)==2 and hint.isalpha() and hint not in ('XX','T1'):
+                return hint
+            addresses.append(request.headers.get('CF-Connecting-IP'))
+            addresses.extend(request.access_route[:1])
+        addresses.append(request.remote_addr)
+        for candidate in addresses:
+            try:
+                address=ipaddress.ip_address(candidate)
+                if address.is_global and reader:
+                    country=(reader.get(str(address)) or {}).get('country',{}).get('iso_code')
+                    if country:
+                        return country
+            except (ValueError,TypeError):
+                continue
+        return None
+
     def country_language(country):
         if country in portuguese:
             return 'pt'
@@ -114,26 +139,26 @@ def init_language_selection(app):
         choice = request.args.get('language')
         explicit = request.environ.get('himdub.lang_code')
         if choice in LANGUAGES:
+            g.language_source='selection'
             g.language_preference = choice
             return
         if explicit:
+            g.language_source='url'
             return
         # Only infer at the homepage. Existing deep links, callback URLs,
         # checkout mutations and crawler routes retain their canonical locale.
         if request.endpoint != 'main.home':
             return
         choice = request.cookies.get('himdub_language')
+        g.language_source='cookie'
         if choice not in LANGUAGES:
-            country = None
-            try:
-                address = ipaddress.ip_address(request.remote_addr)
-                if address.is_global and reader:
-                    country = (reader.get(str(address)) or {}).get('country', {}).get('iso_code')
-            except (ValueError, TypeError):
-                pass
+            country = visitor_country()
+            g.language_country=country
             if country:
+                g.language_source='country'
                 choice = country_language(country)
             else:
+                g.language_source='browser'
                 # No location available: the visitor's primary browser language
                 # is preferable to guessing. Unsupported primary languages -> EN.
                 primary = next(iter(request.accept_languages), ('en', 1))[0].split('-')[0].lower()
@@ -155,6 +180,10 @@ def init_language_selection(app):
                                 httponly=True, samesite='Lax')
             response.headers['Cache-Control'] = 'private, no-store'
         if request.endpoint == 'main.home':
+            # Country only; never expose or retain a visitor's IP address.
+            response.headers['X-HimDub-Language-Source']=getattr(g,'language_source','url')
+            if getattr(g,'language_country',None):
+                response.headers['X-HimDub-Country']=g.language_country
             response.vary.update(('Cookie', 'Accept-Language'))
             response.headers['Cache-Control'] = 'private, no-store'
         return response

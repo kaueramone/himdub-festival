@@ -78,8 +78,14 @@ class PublicUpdatesTests(unittest.TestCase):
             body=self.client.get('/' if lang=='pt' else '/'+lang+'/').get_data(as_text=True)
             self.assertIn(HIGHLIGHT_COPY[lang][0],body)
             self.assertIn('data-festival-highlight',body)
+            self.assertIn('/static/img/highlight-KIHkW9-NQ-I.webp',body)
+            self.assertNotIn('i.ytimg.com',body)
             self.assertIn('https://www.youtube.com/watch?v=KIHkW9-NQ-I',body)
         self.assertNotIn(b'data-festival-highlight',self.client.get('/infos/faq').data)
+        from models import Setting
+        db.session.add(Setting(key='site_highlight',value=json.dumps({'enabled':True,'url':'https://example.com/'})))
+        db.session.commit()
+        self.assertNotIn(b'highlight-KIHkW9-NQ-I.webp',self.client.get('/').data)
 
     def test_admin_can_toggle_announcement_with_csrf_and_staff_cannot_edit(self):
         self.assertEqual(self.client.get('/admin/highlight').status_code,302)

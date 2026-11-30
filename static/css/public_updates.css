@@ -29,3 +29,9 @@
 @keyframes highlight-appear{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
 @media(max-width:600px){.festival-highlight{right:16px;bottom:calc(16px + env(safe-area-inset-bottom));padding:20px;width:calc(100vw - 32px)}.transfer-guide__steps>li{grid-template-columns:32px minmax(0,1fr);gap:12px}.transfer-guide__number{width:32px;height:32px}.document-notice{padding:18px}.document-notice .btn{max-width:100%;white-space:normal;text-align:center}}
 @media(prefers-reduced-motion:reduce){.festival-highlight{animation:none}}
+
+.festival-highlight{max-height:calc(100dvh - 40px);overflow:auto}
+.festival-highlight__video{display:block;position:relative;margin:22px 0 18px;border-radius:7px;overflow:hidden;aspect-ratio:16/9;background:#111}
+.festival-highlight__video img{display:block;width:100%;height:100%;object-fit:cover}
+.festival-highlight__video span{position:absolute;inset:0;display:grid;place-items:center;color:#fffde8;font-size:36px;background:#0002;text-shadow:0 2px 8px #000}
+.festival-highlight__video:hover span{background:#0005}

@@ -135,6 +135,33 @@ class AutomaticTranslationTests(unittest.TestCase):
             self.assertEqual(translate_public('Texto original', 'es'), 'Texto traducido')
             self.assertEqual(translate_public('Texto alterado', 'es'), 'Texto alterado')
 
+    def test_render_country_metadata_precedes_ingress_ip_but_explicit_choice_wins(self):
+        with patch.dict('os.environ',{'RENDER':'true'}), patch.dict(self.app.config,{'PRODUCTION':True}):
+            for country,location in [('PT',None),('FR','/fr/'),('ES','/es/'),('DE','/en/')]:
+                client=self.app.test_client()
+                response=client.get('/',headers={'CF-IPCountry':country,'Accept-Language':'en-US'})
+                self.assertEqual(response.location,location)
+                self.assertEqual(response.headers['X-HimDub-Country'],country)
+                self.assertEqual(response.headers['X-HimDub-Language-Source'],'country')
+            client=self.app.test_client()
+            client.set_cookie('himdub_language','es')
+            self.assertEqual(client.get('/',headers={'CF-IPCountry':'PT'}).location,'/es/')
+            self.assertEqual(client.get('/fr/',headers={'CF-IPCountry':'PT'}).status_code,200)
+
+    def test_render_uses_original_forwarded_visitor_for_language_only(self):
+        reader=self.app.extensions['country_geolocation']
+        portugal=next(str(network.network_address) for network,record in reader
+                      if record.get('country',{}).get('iso_code')=='PT' and network.network_address.is_global)
+        with patch.dict('os.environ',{'RENDER':'true'}), patch.dict(self.app.config,{'PRODUCTION':True}):
+            response=self.app.test_client().get('/',headers={'CF-Connecting-IP':portugal,'Accept-Language':'en-US'})
+            self.assertEqual(response.status_code,200)
+            self.assertEqual(response.headers['X-HimDub-Country'],'PT')
+            response=self.app.test_client().get('/',headers={'X-Forwarded-For':portugal+', 1.1.1.1','Accept-Language':'en-US'})
+            self.assertEqual(response.status_code,200)
+        # Local/non-Render instances must not consume client-supplied country hints.
+        response=self.app.test_client().get('/',headers={'CF-IPCountry':'PT','Accept-Language':'fr-FR'})
+        self.assertEqual(response.location,'/fr/')
+
     def test_reviewed_interface_labels_take_priority_over_ambiguous_machine_output(self):
         self.app.extensions['public_translations']['values'] = {
             cache_key('Pagar', 'fr'): 'Rémunération',
