@@ -150,7 +150,6 @@
                 <span class="ticket-pill__price">€{{ '%.2f'|format(card.product.price) }}</span>
               </button>
             </form>
-            {% if card.product.slug in ('bilhete-familia','bilhete-acessibilidade') %}<a class="minor-ticket-download" href="{{ url_for('static',filename='docs/himdub-2027-autorizacao-menores.pdf') }}" download>{{ public_guide.minors_download }} ↓</a>{% endif %}
           {% endif %}
         {% endfor %}
       </div>
