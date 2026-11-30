@@ -7,6 +7,11 @@ from i18n import localized_url_for as url_for
 main_bp = Blueprint("main", __name__)
 
 
+@main_bp.get('/infos/ticket-transfer')
+def transfer_guide():
+    return render_template('transfer_guide.html')
+
+
 @main_bp.route('/infos/<document>')
 def legal_page(document):
     from legal_content import LEGAL_PAGES
@@ -24,15 +29,22 @@ def legacy_rules():
 @main_bp.route('/gallery')
 def gallery():
     from models import GalleryAlbum
-    return render_template('gallery.html', album=None,
-        albums=GalleryAlbum.query.filter_by(published=True,deleted_at=None).order_by(GalleryAlbum.sort_order,GalleryAlbum.id.desc()).all())
+    return render_template('gallery.html',
+        albums=GalleryAlbum.query.filter_by(published=True,deleted_at=None)
+        .filter(GalleryAlbum.source_url.isnot(None), GalleryAlbum.source_url!='',
+                GalleryAlbum.cover_url.isnot(None), GalleryAlbum.cover_url!='')
+        .order_by(GalleryAlbum.sort_order,GalleryAlbum.id.desc()).all())
 
 
 @main_bp.route('/gallery/<int:album_id>')
 def gallery_album(album_id):
     from models import GalleryAlbum
     album=GalleryAlbum.query.filter_by(id=album_id,published=True,deleted_at=None).first_or_404()
-    return render_template('gallery.html',album=album)
+    from cms import external_url
+    destination = external_url(album.source_url or '')
+    if not destination:
+        abort(404)
+    return redirect(destination, code=302)
 
 # Fotos de cada área (ver templates/area_detail.html) -- ficheiros em
 # static/img/areas/, ja redimensionados para a web. So as areas listadas

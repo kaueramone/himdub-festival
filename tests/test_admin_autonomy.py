@@ -469,7 +469,8 @@ class AdminAutonomyTests(unittest.TestCase):
     def test_gallery_draft_is_private_and_published_album_has_polaroids(self):
         self.login()
         album = GalleryAlbum(
-            title="Festival memories", cover_url="/static/img/experience-areas.jpg"
+            title="Festival memories", cover_url="/static/img/experience-areas.jpg",
+            source_url="https://photographer.example/gallery/", photographer="Artist", event_date="2026"
         )
         db.session.add(album)
         db.session.flush()
@@ -487,8 +488,9 @@ class AdminAutonomyTests(unittest.TestCase):
         db.session.commit()
         self.assertIn(b"Festival memories", self.client.get("/gallery").data)
         response = self.client.get("/gallery/" + str(album.id))
-        self.assertEqual(response.status_code, 200)
-        self.assertIn(b"data-gallery-image", response.data)
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response.location, "https://photographer.example/gallery/")
+        self.assertNotIn(b"data-gallery-image", self.client.get("/gallery").data)
 
     def test_content_rejects_executable_links_and_external_media(self):
         self.login()

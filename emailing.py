@@ -327,7 +327,7 @@ def build_ticket_email_html(order, domain, tickets=None, recipient_name=None):
         terms_url=f"{domain}{_localized_path('/infos/rules', lang_code)}",
         customer_portal_url=domain.rstrip("/") + "/account/login",
         customer_portal_label=s["customer_portal_label"],
-        contact_url="mailto:decibelcostume@gmail.com",
+        contact_url="mailto:tickets@himdubfestival.com",
         # Dados legais da empresa (nome, NIF, morada) para o rodapé -- ainda
         # por preencher (o João tem de os dar); o template já sabe omitir
         # esta linha do rodapé enquanto company_legal_name estiver vazio.

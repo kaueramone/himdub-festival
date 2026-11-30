@@ -13,6 +13,7 @@
       <p class="price price--lg">€{{ '%.2f'|format(product.price) }}</p>
       <p class="product-detail__desc">{{ product.localized_description }}</p>
 
+      {% if product.slug in ('bilhete-familia','bilhete-acessibilidade') %}{% include 'partials/_minors_document.html' %}{% endif %}
       <form action="{{ url_for('shop.cart_add') }}" method="post" class="product-form">
 <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <input type="hidden" name="product_id" value="{{ product.id }}">

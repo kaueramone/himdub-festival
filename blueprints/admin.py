@@ -801,6 +801,8 @@ from cms import init_cms
 init_invites(admin_bp, admin_required)
 init_reports(admin_bp, customer_service_required, _write_sheet)
 init_cms(admin_bp, admin_required)
+from highlights import init_highlights
+init_highlights(admin_bp, admin_required)
 
 from newsletter import init_newsletter
 from blueprints.main import main_bp

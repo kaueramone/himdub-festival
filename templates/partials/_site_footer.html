@@ -25,6 +25,7 @@
     <p>© 2027 HIM Dub Festival</p>
     <nav aria-label="{{ _('Informações e apoio') }}">
       <a href="{{ url_for('main.contact') }}">{{ _('Contactos') }}</a>
+      <a href="{{ url_for('main.transfer_guide') }}">{{ public_guide.guide_link }}</a>
       <a href="{{ url_for('main.faq') }}">{{ _('FAQ') }}</a>
       <a href="{{ url_for('main.legal_page',document='rules') }}">{{ _('Regras') }}</a>
       <a href="{{ url_for('main.legal_page',document='terms') }}">{{ _('Termos') }}</a>

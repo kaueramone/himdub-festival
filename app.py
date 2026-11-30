@@ -31,7 +31,7 @@ from i18n import (
 def create_app():
     app = Flask(__name__)
     app.config.from_object(Config)
-    asset_files=['js/checkin.js','js/checkin_connection.js','js/main.js','js/audience.js','js/admin.js','js/gallery.js','js/admin_tickets.js','css/admin.css','css/managed.css']
+    asset_files=['js/checkin.js','js/checkin_connection.js','js/main.js','js/audience.js','js/admin.js','js/gallery.js','js/admin_tickets.js','css/admin.css','css/managed.css','css/public_updates.css','js/highlight.js']
     app.jinja_env.globals['asset_version']=hashlib.sha256(b''.join(
         (Path(app.static_folder)/name).read_bytes() for name in asset_files)).hexdigest()[:12]
     from security import init_security
@@ -122,7 +122,11 @@ def create_app():
 
     @app.context_processor
     def inject_i18n():
+        from public_guides import guide_copy
+        from highlights import public_highlight
         return {
+            "public_guide": guide_copy(),
+            "site_highlight": public_highlight(),
             "current_lang": current_lang(),
             "languages": LANGUAGES,
             "language_labels": LANGUAGE_LABELS,

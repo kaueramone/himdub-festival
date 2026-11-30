@@ -26,6 +26,7 @@ def run(app):
     with app.app_context():
         inspector = inspect(db.engine)
         with db.engine.connect() as conn:
+            _ensure_column(conn, inspector, "gallery_albums", "event_date", "VARCHAR(80) DEFAULT ''")
             _ensure_column(conn, inspector, "customer_accounts", "preferred_language", "VARCHAR(5)")
             _ensure_column(conn, inspector, "customer_access_tokens", "preferred_language", "VARCHAR(5)")
             _ensure_column(conn, inspector, "email_deliveries", "language_code", "VARCHAR(5)")
@@ -82,6 +83,8 @@ def run(app):
             db.session.commit()
         from gallery_imports import migrate_gallery_blocks
         migrate_gallery_blocks()
+        from public_presentation_migration import run as migrate_public_presentation
+        migrate_public_presentation()
 
         from models import LineupStage
         from lineup import DEFAULT_STAGES

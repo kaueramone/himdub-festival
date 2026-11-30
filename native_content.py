@@ -36,10 +36,14 @@ def page_items(page, *, admin=False):
     items.extend(dict(data, key=key) for key, data in overrides.items())
     if not admin:
         from i18n import current_lang
+        from support_contact import public_contact_text
 
         language = current_lang()
         items = [item for item in items if item.get("published")]
         for item in items:
+            for field in ('title','text','email','link_url','link_label'):
+                if field in item:
+                    item[field] = public_contact_text(item[field])
             if language != "pt":
                 for field in ("title", "text", "link_label"):
                     item[field] = translate_public(item.get(field, ''), language)

@@ -384,6 +384,7 @@ class GalleryAlbum(db.Model):
     photographer = db.Column(db.String(180), default="")
     photographer_url = db.Column(db.String(500), default="")
     source_url = db.Column(db.String(500), default="")
+    event_date = db.Column(db.String(80), default="")
     legacy_block_id = db.Column(db.Integer, unique=True)
     deleted_at = db.Column(db.DateTime)
     imports = db.relationship("GalleryImport", backref="album", cascade="all, delete-orphan")

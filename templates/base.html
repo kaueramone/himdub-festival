@@ -12,6 +12,7 @@
   <script src="{{ url_for('static',filename='js/audience.js',v=asset_version) }}" defer data-turbo-track="reload"></script>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/managed.css',v=asset_version) }}" data-turbo-track="reload">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/public_updates.css',v=asset_version) }}" data-turbo-track="reload">
   {% if page_settings and page_settings.mode!='original' %}<style data-turbo-track="dynamic">
     body.custom-page-bg::before { {% if page_settings.mode=='image' %}background:linear-gradient(#0008,#0009),url("{{ page_settings.image_url }}") center/cover no-repeat;{% elif page_settings.mode=='gradient' %}background:linear-gradient(135deg,{{ page_settings.color_start }},{{ page_settings.color_end }});{% else %}background:{{ page_settings.color_start }};{% endif %} }
   </style>{% endif %}
@@ -117,6 +118,7 @@
   </main>
 
   {% include 'partials/_site_footer.html' %}
+  {% include 'partials/_highlight.html' %}
   {% include 'partials/_audience_consent.html' %}
 
   <aside class="cart-drawer" id="cartDrawer">
@@ -138,6 +140,7 @@
   </aside>
   <div class="cart-drawer-backdrop" id="cartBackdrop"></div>
 
+  {% if site_highlight %}<script src="{{ url_for('static',filename='js/highlight.js',v=asset_version) }}" defer></script>{% endif %}
   {% block scripts %}{% endblock %}
 </body>
 </html>

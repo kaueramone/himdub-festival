@@ -137,8 +137,6 @@ def migrate_gallery_blocks():
             sort_order=block.sort_order,published=block.published,legacy_block_id=block.id)
         db.session.add(album)
         db.session.flush()
-        if block.link_url:
-            db.session.add(GalleryImport(album_id=album.id,source_url=block.link_url))
         block.published=False
     db.session.commit()
 
@@ -323,13 +321,4 @@ def discovered_pixieset(job):
 def init_gallery_discovery(app):
     @app.get('/gallery-import-sources.json')
     def gallery_import_sources():
-        # Public collection links only, no ZIP capabilities, PINs, buyer data or editorial text.
-        sources=[]
-        for job in GalleryImport.query.join(GalleryAlbum).filter(
-                GalleryAlbum.deleted_at.is_(None),GalleryImport.manifest=='',
-                GalleryImport.status.in_(('pending','running','discovering'))).order_by(GalleryImport.id).limit(100):
-            p=urlsplit(job.source_url)
-            if (p.scheme=='https' and (p.hostname or '').endswith('.pixieset.com')
-                    and re.fullmatch(r'/[\w-]+/',p.path) and not p.query and not p.fragment):
-                sources.append({'key':discovery_key(job),'url':job.source_url})
-        return {'sources':sources[:10]},200,{'X-Robots-Tag':'noindex','Cache-Control':'no-store'}
+        return {'sources':[]},200,{'X-Robots-Tag':'noindex','Cache-Control':'no-store'}

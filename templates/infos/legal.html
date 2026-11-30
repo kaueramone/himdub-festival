@@ -7,8 +7,9 @@
 <nav class="legal-index" aria-label="{{ _('Nesta página') }}">{% for item in native_content %}<a href="#legal-{{ loop.index }}">{{ item.title }}</a>{% endfor %}</nav>
 {% for item in native_content %}<article id="legal-{{ loop.index }}" class="legal-section"><h2>{{ item.title }}</h2><p>{{ item.text }}</p></article>{% endfor %}
 {% else %}
-<p>{{ _('Estamos a actualizar esta informação para a próxima edição do festival.') }}</p><p>{{ _('Para esclarecimentos, contacta a organização.') }} <a href="mailto:decibelcostume@gmail.com">decibelcostume@gmail.com</a></p>
+<p>{{ _('Estamos a actualizar esta informação para a próxima edição do festival.') }}</p><p>{{ _('Para esclarecimentos, contacta a organização.') }} <a href="mailto:tickets@himdubfestival.com">tickets@himdubfestival.com</a></p>
 {% endif %}
+{% if document=='rules' %}{% include 'partials/_minors_document.html' %}{% endif %}
 <a class="link-arrow" href="{{ url_for('main.contact') }}">{{ _('Contactos') }} ↗</a>
 {% if document in ('privacy','cookies') %}<article id="audience-privacy" class="legal-section"><h2>{{ audience_copy.legal_title }}</h2><p>{{ audience_copy.legal_one }}</p><p>{{ audience_copy.legal_two }}</p><p>{{ audience_copy.legal_three }}</p><button type="button" class="btn btn--outline" data-audience-settings>{{ audience_copy.settings }}</button></article>{% endif %}
 </div></section>

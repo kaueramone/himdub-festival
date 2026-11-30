@@ -25,7 +25,7 @@ class GalleryTests(unittest.TestCase):
         self.assertEqual(GalleryAlbum.query.count(),1)
         album=GalleryAlbum.query.one()
         self.assertEqual(album.photographer,'@artist.name')
-        self.assertEqual(GalleryImport.query.count(),1)
+        self.assertEqual(GalleryImport.query.count(),0)
         self.assertFalse(block.published)
         self.assertTrue(self.client.get('/admin/content?page=gallery').location.endswith('/admin/gallery'))
         self.assertTrue(self.client.get('/admin/content/edit?id='+str(block.id)).location.endswith('/admin/gallery/'+str(album.id)))
@@ -33,13 +33,13 @@ class GalleryTests(unittest.TestCase):
 
     def test_delete_removes_all_public_routes_and_restore_preserves_photos(self):
         self.login()
-        album=GalleryAlbum(title='Memories',published=True,cover_url='/static/img/experience-areas.jpg')
+        album=GalleryAlbum(title='Memories',published=True,cover_url='/static/img/experience-areas.jpg',source_url='https://photographer.example/gallery/')
         db.session.add(album);db.session.flush()
         db.session.add(GalleryPhoto(album_id=album.id,image_url=album.cover_url))
         db.session.add(GalleryImport(album_id=album.id,source_url='https://drive.google.com/drive/folders/'+'a'*25))
         db.session.commit()
         path='/gallery/'+str(album.id)
-        self.assertEqual(self.client.get(path).status_code,200)
+        self.assertEqual(self.client.get(path).status_code,302)
         self.assertEqual(self.post('/admin'+path+'/delete').status_code,302)
         self.assertEqual(self.client.get(path).status_code,404)
         self.assertNotIn(b'Memories',self.client.get('/gallery').data)
@@ -61,22 +61,17 @@ class GalleryTests(unittest.TestCase):
 
     def test_one_link_creates_draft_and_public_discovery_feed_has_no_editorial_or_tokens(self):
         self.login()
-        with patch('gallery_imports.socket.getaddrinfo',return_value=[(2,1,6,'',('8.8.8.8',443))]):
-            response=self.post('/admin/gallery',{'source_url':'https://example.pixieset.com/event','photographer':'@artist'})
+        response=self.post('/admin/gallery',{'title':'Event 2026','source_url':'https://example.pixieset.com/event','photographer':'@artist'})
         self.assertEqual(response.status_code,302)
         album=GalleryAlbum.query.one()
         self.assertFalse(album.published)
-        self.assertEqual(album.title,'Álbum importado')
-        job=GalleryImport.query.one()
-        self.assertEqual(job.source_url,'https://example.pixieset.com/event/')
-        db.session.add(GalleryImport(album_id=album.id,source_url='https://example.pixieset.com/download/file/?filekey=private-token'))
-        db.session.commit()
+        self.assertEqual(album.title,'Event 2026')
+        self.assertEqual(GalleryImport.query.count(),0)
+        self.assertEqual(album.source_url,'https://example.pixieset.com/event')
         response=self.client.get('/gallery-import-sources.json')
-        self.assertEqual(len(response.json['sources']),1)
-        self.assertNotIn(b'private-token',response.data)
+        self.assertEqual(response.json['sources'],[])
         self.assertNotIn(b'@artist',response.data)
-        self.assertNotIn(b'importado',response.data)
-        self.assertNotIn(b'album',self.client.get('/gallery').data.lower())
+        self.assertNotIn(b'Event 2026',self.client.get('/gallery').data)
 
     def test_drive_lists_more_than_fifty_and_nested_folders_without_duplicates(self):
         folder='a'*25;child='b'*25
@@ -101,7 +96,7 @@ class GalleryTests(unittest.TestCase):
             with self.assertRaises(ImportProblem):fetch('https://drive.google.com/file',8)
 
     def test_worker_resumes_without_duplicate_images_and_credits_are_visible(self):
-        album=GalleryAlbum(title='Event',published=True,photographer='@artist')
+        album=GalleryAlbum(title='Event',published=True,photographer='@artist',source_url='https://photographer.example/event/')
         db.session.add(album);db.session.flush()
         entries=[{'key':str(i).zfill(64),'name':'picture.jpg','url':'https://drive.usercontent.google.com/download?id='+str(i)} for i in range(2)]
         job=GalleryImport(album_id=album.id,source_url='https://drive.google.com/drive/folders/'+'a'*25,
@@ -116,7 +111,8 @@ class GalleryTests(unittest.TestCase):
             self.assertEqual(upload.call_count,2)
         self.assertEqual(GalleryPhoto.query.count(),2)
         self.assertEqual(job.status,'complete')
-        self.assertIn(b'@artist',self.client.get('/gallery/'+str(album.id)).data)
+        self.assertIn(b'@artist',self.client.get('/gallery').data)
+        self.assertEqual(self.client.get('/gallery/'+str(album.id)).location,album.source_url)
 
     def test_zip_import_preserves_completed_photos_and_resumes_after_failure(self):
         import zipfile

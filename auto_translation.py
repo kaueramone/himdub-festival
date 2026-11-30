@@ -24,7 +24,7 @@ def cached_text(source, language):
     return state.get(cache_key(source, language))
 
 
-def translate_public(source, language=None, *, legacy=''):
+def _translate_public(source, language=None, *, legacy=''):
     from i18n import current_lang
     source = source or ''
     language = language or current_lang()
@@ -50,6 +50,11 @@ def translate_public(source, language=None, *, legacy=''):
         with force_locale('en'):
             return babel_gettext(source)
     return source
+
+
+def translate_public(source, language=None, *, legacy=''):
+    from support_contact import public_contact_text
+    return public_contact_text(_translate_public(source, language, legacy=legacy))
 
 
 def gettext(source, **variables):
@@ -85,6 +90,10 @@ def public_sources():
     for album in GalleryAlbum.query.filter_by(published=True,deleted_at=None):
         sources.update((album.title, album.description))
         sources.update(photo.caption for photo in album.photos)
+    from highlights import highlight_settings
+    highlight = highlight_settings()
+    if highlight['enabled']:
+        sources.update((highlight['title'], highlight['text']))
     from lineup import lineup_data
     lineup = lineup_data()
     for artist in lineup['lineup_artists']:
