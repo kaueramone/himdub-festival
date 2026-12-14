@@ -69,10 +69,12 @@ def public_sources():
     from babel.messages.pofile import read_po
     from models import NativeContent, PageBlock, Product, GalleryAlbum, SitePage
     from content_catalog import DEFAULT_CONTENT
+    from ambassadors import AMBASSADORS_SLUG, translation_sources as ambassador_sources
     path = Path(current_app.root_path) / 'translations/en/LC_MESSAGES/messages.po'
     with path.open('rb') as stream:
         catalogue = read_po(stream)
     sources = {entry.id for entry in catalogue if isinstance(entry.id, str)}
+    sources.update(ambassador_sources())
     sources.update(('Momentos junto ao rio. Escolhe um álbum e volta a viver o festival.',
                     'Todos os álbuns', 'As memórias da próxima edição chegam em breve.',
                     'Fotografia ampliada', 'Fechar fotografia', 'Fotografia anterior',
@@ -85,7 +87,7 @@ def public_sources():
             sources.update(item.get(field, '') for field in ('title', 'text', 'link_label'))
     for block in PageBlock.query.filter_by(published=True):
         sources.update((block.title, block.text, block.link_label))
-    for page in SitePage.query.filter_by(published=True):
+    for page in SitePage.query.filter_by(published=True).filter(SitePage.slug != AMBASSADORS_SLUG):
         sources.update((page.title, page.body, page.nav_label, page.link_label if page.link_url else ''))
         for card in page.cards:
             sources.update((card['title'], card['text'], card.get('image_alt', '')))

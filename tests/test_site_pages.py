@@ -202,3 +202,39 @@ class SitePagesTests(unittest.TestCase):
             'mode':'image','background_image':'/static/img/experience-areas.jpg'})
         self.assertIn('url("/static/img/experience-areas.jpg")',
             self.client.get('/pages/como-chegar').get_data(as_text=True))
+
+    def test_ambassadors_replaces_old_public_content_and_preserves_private_draft(self):
+        page = SitePage(slug='embaixadores', title='Old private draft', body='Archive-only copy',
+                        in_infos=True)
+        db.session.add(page)
+        db.session.commit()
+        landing = self.client.get('/pages/embaixadores')
+        self.assertEqual(landing.status_code, 200)
+        html = landing.get_data(as_text=True)
+        self.assertNotIn('Archive-only copy', html)
+        self.assertEqual(html.count('href="/pages/embaixadores"'), 2)
+        self.assertIn('mailto:tickets@himdubfestival.com', html)
+        for country in ('burkina-faso', 'ireland', 'argentina'):
+            self.assertIn(f'href="/pages/embaixadores/{country}"', html)
+            self.assertEqual(self.client.get(f'/pages/embaixadores/{country}').status_code, 200)
+        self.assertEqual(self.client.get('/pages/embaixadores/unknown').status_code, 404)
+        self.assertEqual(self.client.get('/fr/ambassadors').location, '/fr/pages/embaixadores')
+        self.assertEqual(self.client.get(f'/admin/pages/{page.id}/preview').status_code, 302)
+        self.login()
+        self.assertIn('Archive-only copy', self.client.get(
+            f'/admin/pages/{page.id}/preview').get_data(as_text=True))
+        self.assertEqual(self.post('/admin/pages/new', {**self.fields(), 'slug': 'embaixadores'}).status_code, 400)
+
+    def test_ambassador_editorial_content_is_localized_and_available_to_translation(self):
+        from auto_translation import public_sources
+
+        pages = {'en': ('ireland', 'Gaelic cultural revival'),
+                 'fr': ('burkina-faso', 'royaumes mossis'),
+                 'es': ('argentina', 'Madres de Plaza de Mayo')}
+        for language, (nation, phrase) in pages.items():
+            path = f'/{language}/pages/embaixadores'
+            html = self.client.get(f'{path}/{nation}').get_data(as_text=True)
+            self.assertIn(phrase, html)
+            self.assertIn(f'href="{path}"', html)
+            self.assertIn('mailto:tickets@himdubfestival.com', html)
+        self.assertIn('A Irlanda e Portugal', public_sources())

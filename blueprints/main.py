@@ -172,8 +172,8 @@ def participate():
 
 
 @main_bp.route("/ambassadors")
-def ambassadors():
-    return render_template("ambassadors.html")
+def ambassadors_legacy():
+    return redirect(url_for('main.ambassadors'), code=301)
 
 
 @main_bp.route("/the-map")

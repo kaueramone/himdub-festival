@@ -2,6 +2,22 @@
 {% block content %}
 <div class="page-heading"><div><p class="app-overline">NOVAS IDEIAS, NOVAS PÁGINAS</p><h1>Páginas</h1><p>Cria uma página e escolhe onde os visitantes a encontram.</p></div><a class="btn btn--primary" href="{{ url_for('admin.edit_page') }}">+ Criar página</a></div>
 <section class="app-card"><h2>As tuas páginas</h2><p>Rascunhos só podem ser pré-visualizados por administradores. Uma página publicada pode estar fora dos menus e continuar acessível pela ligação.</p>
-<div class="app-list">{% for page in pages %}<div><span><strong>{{ page.title }}</strong><small>{{ 'Publicada' if page.published else 'Rascunho' }} · /pages/{{ page.slug }}</small><small>{% if page.in_header %}Menu superior · {% endif %}{% if page.in_infos %}Informações · {% endif %}{% if page.in_footer %}Rodapé{% endif %}{% if not page.in_header and not page.in_infos and not page.in_footer %}Apenas por ligação direta{% endif %}</small></span><div class="app-row-actions"><a class="btn btn--outline btn--small" href="{{ url_for('admin.edit_page',page_id=page.id) }}">Editar</a><a class="btn btn--outline btn--small" href="{{ url_for('admin.page_preview',page_id=page.id) }}">Pré-visualizar</a></div></div>{% else %}<p>Ainda não criaste páginas. Começa por «Criar página»; podes guardar um rascunho antes de publicar.</p>{% endfor %}</div></section>
+<div class="app-list">
+  <div>
+    <span><strong>Embaixadores</strong><small>Página editorial · Menu Informações</small></span>
+    <div class="app-row-actions"><a class="btn btn--outline btn--small" href="{{ url_for('main.ambassadors') }}">Ver página</a></div>
+  </div>
+  {% for page in pages %}
+    <div>
+      {% if page.slug == ambassadors_slug %}
+        <span><strong>{{ page.title }}</strong><small>Versão anterior · Arquivo privado</small></span>
+        <div class="app-row-actions"><a class="btn btn--outline btn--small" href="{{ url_for('admin.page_preview',page_id=page.id) }}">Ver arquivo</a></div>
+      {% else %}
+        <span><strong>{{ page.title }}</strong><small>{{ 'Publicada' if page.published else 'Rascunho' }} · /pages/{{ page.slug }}</small><small>{% if page.in_header %}Menu superior · {% endif %}{% if page.in_infos %}Informações · {% endif %}{% if page.in_footer %}Rodapé{% endif %}{% if not page.in_header and not page.in_infos and not page.in_footer %}Apenas por ligação direta{% endif %}</small></span>
+        <div class="app-row-actions"><a class="btn btn--outline btn--small" href="{{ url_for('admin.edit_page',page_id=page.id) }}">Editar</a><a class="btn btn--outline btn--small" href="{{ url_for('admin.page_preview',page_id=page.id) }}">Pré-visualizar</a></div>
+      {% endif %}
+    </div>
+  {% endfor %}
+</div></section>
 <section class="app-card"><h2>Queres alterar uma página existente do festival?</h2><p>The Experience, Participate, FAQ e as restantes páginas originais continuam em Conteúdos.</p><a class="btn btn--outline" href="{{ url_for('admin.content') }}">Abrir Conteúdos</a></section>
 {% endblock %}

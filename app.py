@@ -31,7 +31,7 @@ from i18n import (
 def create_app():
     app = Flask(__name__)
     app.config.from_object(Config)
-    asset_files=['js/checkin.js','js/checkin_connection.js','js/main.js','js/audience.js','js/admin.js','js/gallery.js','js/admin_tickets.js','css/admin.css','css/managed.css','css/public_updates.css','js/highlight.js','js/page_editor.js']
+    asset_files=['js/checkin.js','js/checkin_connection.js','js/main.js','js/audience.js','js/admin.js','js/gallery.js','js/admin_tickets.js','css/admin.css','css/managed.css','css/public_updates.css','js/highlight.js','js/page_editor.js','css/ambassadors.css']
     app.jinja_env.globals['asset_version']=hashlib.sha256(b''.join(
         (Path(app.static_folder)/name).read_bytes() for name in asset_files)).hexdigest()[:12]
     from security import init_security
@@ -55,6 +55,8 @@ def create_app():
     from cms import page_context
     app.context_processor(page_context)
     from site_pages import navigation_context
+    from ambassadors import ambassador_label
+    app.jinja_env.globals['ambassador_label'] = ambassador_label
     app.context_processor(navigation_context)
     Babel(app, locale_selector=get_locale)
 

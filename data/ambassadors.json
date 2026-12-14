@@ -1,0 +1,232 @@
+{
+  "home": {
+    "en": {
+      "intro": "Every year, HIM Dub honours ambassador nations, recognising their history and their connection to reggae and sound system culture. Free entry for all citizens of these three countries: Burkina Faso, Argentina and Ireland.",
+      "ticket_title": "How to get your ticket",
+      "ticket_steps": [
+        "Send us an email at %(email)s",
+        "Attach a photo of your passport or ID card proving you are a citizen of Burkina Faso, Argentina or Ireland",
+        "Receive your free ticket to the festival"
+      ]
+    },
+    "pt": {
+      "intro": "Todos os anos, o HIM Dub homenageia nações embaixadoras, reconhecendo a sua história e a sua ligação à cultura reggae e sound system. Entrada gratuita para todos os cidadãos destes três países: Burkina Faso, Argentina e Irlanda.",
+      "ticket_title": "Como obter o teu bilhete",
+      "ticket_steps": [
+        "Envia-nos um e-mail para %(email)s",
+        "Anexa uma fotografia do teu passaporte ou cartão de identificação que comprove que és cidadão/cidadã do Burkina Faso, da Argentina ou da Irlanda",
+        "Recebe o teu bilhete gratuito para o festival"
+      ]
+    },
+    "fr": {
+      "intro": "Chaque année, le HIM Dub rend hommage à des nations ambassadrices pour leur histoire et leurs liens avec la culture reggae et sound system. L’entrée est gratuite pour les ressortissants de ces trois pays : le Burkina Faso, l’Argentine et l’Irlande.",
+      "ticket_title": "Comment obtenir ton billet",
+      "ticket_steps": [
+        "Écris-nous à %(email)s",
+        "Joins une photo de ton passeport ou de ta carte d’identité prouvant que tu as la nationalité burkinabè, argentine ou irlandaise.",
+        "Reçois ton billet gratuit pour le festival."
+      ]
+    },
+    "es": {
+      "intro": "Cada año, el HIM Dub homenajea a las naciones embajadoras por su historia y su vínculo con la cultura reggae y sound system. La entrada es gratuita para todas las personas con nacionalidad de estos tres países: Burkina Faso, Argentina e Irlanda.",
+      "ticket_title": "Cómo conseguir tu entrada",
+      "ticket_steps": [
+        "Escríbenos a %(email)s",
+        "Adjunta una foto de tu pasaporte o documento de identidad que acredite que tienes la nacionalidad de Burkina Faso, Argentina o Irlanda.",
+        "Recibe tu entrada gratuita para el festival."
+      ]
+    }
+  },
+  "nations": {
+    "burkina-faso": {
+      "en": {
+        "intro": [
+          "An ambassador ticket at HIM Dub grants free access to the festival for all people from the chosen country.",
+          "This year we honour Burkina Faso as our first Ambassador, for its roots and its spirit of resistance."
+        ],
+        "story": [
+          "Long before borders were drawn, this land was home to the Mossi Kingdoms, born, legend says, from the warrior princess Yennenga, and ruled by the Mogho Naaba, the \"King of All the World\", whose cavalry even stood up to the Mali Empire.",
+          "From Boukary Koutou, the Mossi king who resisted the French conquest in 1896, to Thomas Sankara, Burkina Faso has proven its resistance and militancy through history.",
+          "Under colonial rule it was called Upper Volta, named after a river. On 4 August 1984 it chose a new name in its own languages: Burkina Faso, the Land of Upright People.",
+          "Decades later, the question of sovereignty has returned to the centre of the national story.",
+          "Under Ibrahim Traoré, Burkina Faso has begun to reclaim a greater stake in its gold, bringing its refining back onto its own soil. It has turned away from its former French military ties, strengthened its alliance with neighbouring Mali and Niger, and placed renewed emphasis on local production, agriculture and building its own industries.",
+          "And once again, history seems to echo itself. In 2022, Ibrahim Traoré rose to power, bringing the language of sovereignty, self-determination and resistance back to the forefront.",
+          "His leadership has reopened an old question: who owns the land, its resources and its future? As Burkina Faso seeks to redefine its place in the world, the hopes of liberation meet the complexities of power, and the country’s next chapter remains unwritten."
+        ]
+      },
+      "pt": {
+        "intro": [
+          "Um bilhete de embaixador no HIM Dub dá acesso gratuito ao festival a todas as pessoas do país escolhido.",
+          "Este ano homenageamos o Burkina Faso como o nosso primeiro Embaixador, pelas suas raízes e pelo seu espírito de resistência."
+        ],
+        "story": [
+          "Muito antes de as fronteiras serem traçadas, esta terra era o lar dos Reinos Mossi, nascidos, diz a lenda, da princesa guerreira Yennenga, e governados pelo Mogho Naaba, o «Rei do Mundo Inteiro», cuja cavalaria chegou a fazer frente ao Império do Mali.",
+          "De Boukary Koutou, o rei mossi que resistiu à conquista francesa em 1896, a Thomas Sankara, o Burkina Faso tem demonstrado a sua resistência e militância ao longo da história.",
+          "Durante o domínio colonial chamava-se Alto Volta, em referência a um rio. A 4 de agosto de 1984, escolheu um novo nome nas suas próprias línguas: Burkina Faso, a Terra das Pessoas Íntegras.",
+          "Décadas mais tarde, a questão da soberania voltou ao centro da história nacional.",
+          "Sob a liderança de Ibrahim Traoré, o Burkina Faso começou a reivindicar uma parte maior do seu ouro, trazendo a refinação de volta para o seu próprio território. Afastou-se dos antigos laços militares com a França, reforçou a aliança com os vizinhos Mali e Níger e voltou a apostar na produção local, na agricultura e na criação das suas próprias indústrias.",
+          "E, mais uma vez, a história parece repetir-se. Em 2022, Ibrahim Traoré chegou ao poder, trazendo de novo para primeiro plano a linguagem da soberania, da autodeterminação e da resistência.",
+          "A sua liderança reabriu uma velha questão: a quem pertencem a terra, os seus recursos e o seu futuro? Enquanto o Burkina Faso procura redefinir o seu lugar no mundo, as esperanças de libertação confrontam-se com as complexidades do poder, e o próximo capítulo do país continua por escrever."
+        ]
+      },
+      "fr": {
+        "intro": [
+          "Un billet ambassadeur du HIM Dub donne un accès gratuit au festival à toutes les personnes qui ont la nationalité du pays choisi.",
+          "Cette année, nous rendons hommage au Burkina Faso, notre premier ambassadeur, pour ses racines et son esprit de résistance."
+        ],
+        "story": [
+          "Bien avant le tracé des frontières, ces terres abritaient les royaumes mossis. Selon la légende, ils sont nés de la princesse guerrière Yennenga et étaient gouvernés par le Mogho Naaba, le « roi du monde entier », dont la cavalerie a même tenu tête à l’Empire du Mali.",
+          "De Boukary Koutou, le roi mossi qui a résisté à la conquête française en 1896, à Thomas Sankara, le Burkina Faso a fait preuve de résistance et de combativité tout au long de son histoire.",
+          "Sous la domination coloniale, le pays s’appelait Haute-Volta, du nom d’un fleuve. Le 4 août 1984, il s’est choisi un nouveau nom dans ses propres langues : Burkina Faso, le pays des hommes intègres.",
+          "Des décennies plus tard, la question de la souveraineté est revenue au cœur de l’histoire nationale.",
+          "Sous la direction d’Ibrahim Traoré, le Burkina Faso a commencé à reprendre la main sur une plus grande part de son or, en rapatriant le raffinage sur son territoire. Il s’est éloigné de ses anciens liens militaires avec la France, a renforcé son alliance avec le Mali et le Niger voisins et a remis l’accent sur la production locale, l’agriculture et le développement de ses propres industries.",
+          "Une fois encore, l’histoire semble se répéter. En 2022, Ibrahim Traoré est arrivé au pouvoir, ramenant au premier plan les idées de souveraineté, d’autodétermination et de résistance.",
+          "Son arrivée au pouvoir a rouvert une vieille question : à qui appartiennent la terre, ses ressources et son avenir ? Tandis que le Burkina Faso cherche à redéfinir sa place dans le monde, les espoirs de libération se heurtent à la complexité du pouvoir. Le prochain chapitre de l’histoire du pays reste à écrire."
+        ]
+      },
+      "es": {
+        "intro": [
+          "Una entrada de embajador del HIM Dub da acceso gratuito al festival a todas las personas con nacionalidad del país elegido.",
+          "Este año homenajeamos a Burkina Faso, nuestro primer embajador, por sus raíces y su espíritu de resistencia."
+        ],
+        "story": [
+          "Mucho antes de que se trazaran las fronteras, estas tierras albergaban los reinos mossi. Según la leyenda, nacieron de la princesa guerrera Yennenga y los gobernaba el Mogho Naaba, el «Rey del Mundo Entero», cuya caballería llegó a hacer frente al Imperio de Malí.",
+          "Desde Boukary Koutou, el rey mossi que resistió la conquista francesa en 1896, hasta Thomas Sankara, Burkina Faso ha demostrado resistencia y combatividad a lo largo de su historia.",
+          "Bajo el dominio colonial se llamaba Alto Volta, por el nombre de un río. El 4 de agosto de 1984 eligió un nuevo nombre en sus propias lenguas: Burkina Faso, la Tierra de las Personas Íntegras.",
+          "Décadas después, la cuestión de la soberanía volvió al centro de la historia nacional.",
+          "Bajo el liderazgo de Ibrahim Traoré, Burkina Faso comenzó a recuperar el control sobre una mayor parte de su oro y trasladó el refinado de vuelta a su territorio. Se alejó de sus antiguos vínculos militares con Francia, reforzó su alianza con los vecinos Malí y Níger y volvió a dar prioridad a la producción local, la agricultura y el desarrollo de industrias propias.",
+          "Una vez más, la historia parece repetirse. En 2022, Ibrahim Traoré llegó al poder y volvió a poner en primer plano la soberanía, la autodeterminación y la resistencia.",
+          "Su liderazgo ha reabierto una vieja pregunta: ¿a quién pertenecen la tierra, sus recursos y su futuro? Mientras Burkina Faso busca redefinir su lugar en el mundo, las esperanzas de liberación se enfrentan a las complejidades del poder. El próximo capítulo del país sigue por escribirse."
+        ]
+      }
+    },
+    "ireland": {
+      "en": {
+        "intro": [
+          "An ambassador ticket at HIM Dub grants free access to the festival for all people from the chosen country.",
+          "This year, we turn our attention to Ireland, a land of ancient roots, cultural identity and a long history of resistance to foreign rule."
+        ],
+        "story": [
+          "Long before modern borders were drawn, Ireland was home to ancient Celtic societies, whose languages, traditions and mythology would shape the island’s cultural identity for centuries.",
+          "But this identity would later face centuries of colonial domination. Under English and later British rule, Irish land was confiscated through successive plantations, communities were displaced, and anti-Catholic laws restricted access to political and economic power.",
+          "Through successive plantations and the Penal Laws, British authority undermined traditional Gaelic society, while Irish language and culture faced centuries of decline. The abolition of the Irish Parliament in 1801 further removed Ireland’s political autonomy.",
+          "These generations of dispossession, discrimination and foreign rule fuelled the struggle for self-determination and the preservation of Irish identity. In 1916, Irish republicans proclaimed an independent republic during the Easter Rising. Three years later, the Irish Republican Army (IRA), emerging from the Irish Volunteers, launched an armed campaign against British rule, becoming a central force in the War of Independence (1919–1921).",
+          "The 1921 Treaty led to the creation of the Irish Free State in 1922, but retained constitutional ties to the British Crown. Finally, on 18 April 1949, Ireland formally became a republic, ending its remaining constitutional links with the British monarchy and leaving the Commonwealth.",
+          "Alongside this political struggle, the Gaelic cultural revival helped preserve Irish language and identity. Founded in 1893, the Gaelic League played an important role in this movement."
+        ],
+        "quote": "“There can never be peace in Ireland until the foreign oppressive British presence is removed, leaving all the Irish people as a unit to control their own affairs and determine their own destinies as a sovereign people, free in mind and body, separate and distinct physically, culturally and economically.”",
+        "extra": "Ireland and Portugal share an Atlantic heritage that stretches beyond modern borders. Archaeological evidence suggests ancient connections between Ireland and the Iberian Peninsula, linking both territories through wider networks of Atlantic exchange. Formal diplomatic relations between the two countries were established in 1942."
+      },
+      "pt": {
+        "intro": [
+          "Um bilhete de embaixador no HIM Dub dá acesso gratuito ao festival a todas as pessoas do país escolhido.",
+          "Este ano, voltamos a nossa atenção para a Irlanda, uma terra de raízes antigas, de identidade cultural e de uma longa história de resistência ao domínio estrangeiro."
+        ],
+        "story": [
+          "Muito antes de as fronteiras modernas serem traçadas, a Irlanda era o lar de antigas sociedades celtas, cujas línguas, tradições e mitologia moldariam a identidade cultural da ilha durante séculos.",
+          "Mas esta identidade viria a enfrentar séculos de domínio colonial. Sob o domínio inglês e, mais tarde, britânico, as terras irlandesas foram confiscadas através de sucessivas colonizações (as chamadas plantations), comunidades inteiras foram deslocadas e leis anticatólicas restringiram o acesso ao poder político e económico.",
+          "Através das sucessivas plantations e das Leis Penais, a autoridade britânica minou a sociedade gaélica tradicional, enquanto a língua e a cultura irlandesas sofreram séculos de declínio. A abolição do Parlamento irlandês em 1801 retirou ainda mais autonomia política à Irlanda.",
+          "Estas gerações de espoliação, discriminação e domínio estrangeiro alimentaram a luta pela autodeterminação e pela preservação da identidade irlandesa. Em 1916, os republicanos irlandeses proclamaram uma república independente durante a Revolta da Páscoa. Três anos depois, o Exército Republicano Irlandês (IRA), nascido dos Voluntários Irlandeses, lançou uma campanha armada contra o domínio britânico, tornando-se uma força central na Guerra da Independência (1919–1921).",
+          "O Tratado de 1921 levou à criação do Estado Livre Irlandês em 1922, mas manteve laços constitucionais com a Coroa britânica. Finalmente, a 18 de abril de 1949, a Irlanda tornou-se formalmente uma república, pondo fim às últimas ligações constitucionais com a monarquia britânica e saindo da Commonwealth.",
+          "Paralelamente a esta luta política, o renascimento cultural gaélico ajudou a preservar a língua e a identidade irlandesas. Fundada em 1893, a Liga Gaélica teve um papel importante neste movimento."
+        ],
+        "quote": "«Nunca poderá haver paz na Irlanda enquanto a presença britânica, estrangeira e opressora, não for removida, deixando todo o povo irlandês, unido, controlar os seus próprios assuntos e determinar o seu próprio destino como povo soberano, livre de mente e de corpo, separado e distinto física, cultural e economicamente.»",
+        "extra": "A Irlanda e Portugal partilham uma herança atlântica que vai além das fronteiras modernas. Vestígios arqueológicos sugerem ligações antigas entre a Irlanda e a Península Ibérica, que uniam os dois territórios através de redes mais vastas de intercâmbio atlântico. As relações diplomáticas formais entre os dois países foram estabelecidas em 1942."
+      },
+      "fr": {
+        "intro": [
+          "Un billet ambassadeur du HIM Dub donne un accès gratuit au festival à toutes les personnes qui ont la nationalité du pays choisi.",
+          "Cette année, nous nous tournons vers l’Irlande, une terre aux racines anciennes, à l’identité culturelle forte et à la longue histoire de résistance à la domination étrangère."
+        ],
+        "story": [
+          "Bien avant le tracé des frontières modernes, l’Irlande abritait d’anciennes sociétés celtiques dont les langues, les traditions et la mythologie ont façonné l’identité culturelle de l’île pendant des siècles.",
+          "Cette identité a ensuite été confrontée à des siècles de domination coloniale. Sous l’autorité anglaise, puis britannique, les terres irlandaises ont été confisquées au fil des plantations, des communautés ont été déplacées et les lois anticatholiques ont restreint l’accès au pouvoir politique et économique.",
+          "Par les plantations successives et les lois pénales, les autorités britanniques ont affaibli la société gaélique traditionnelle. La langue et la culture irlandaises ont connu des siècles de déclin. L’abolition du Parlement irlandais en 1801 a encore réduit l’autonomie politique de l’Irlande.",
+          "Ces générations de dépossession, de discrimination et de domination étrangère ont nourri la lutte pour l’autodétermination et la préservation de l’identité irlandaise. En 1916, les républicains irlandais ont proclamé une république indépendante lors de l’insurrection de Pâques. Trois ans plus tard, l’Armée républicaine irlandaise (IRA), issue des Volontaires irlandais, a lancé une campagne armée contre le pouvoir britannique et est devenue une force majeure de la guerre d’indépendance (1919–1921).",
+          "Le traité de 1921 a conduit à la création de l’État libre d’Irlande en 1922, tout en maintenant des liens constitutionnels avec la Couronne britannique. Le 18 avril 1949, l’Irlande est officiellement devenue une république, a rompu ses derniers liens constitutionnels avec la monarchie britannique et a quitté le Commonwealth.",
+          "Parallèlement à cette lutte politique, le renouveau culturel gaélique a contribué à préserver la langue et l’identité irlandaises. Fondée en 1893, la Ligue gaélique a joué un rôle important dans ce mouvement."
+        ],
+        "quote": "« Il ne pourra jamais y avoir de paix en Irlande tant que la présence britannique, étrangère et oppressive, n’aura pas été levée, laissant le peuple irlandais tout entier gérer ses propres affaires et décider de son destin en tant que peuple souverain, libre d’esprit et de corps, distinct sur les plans physique, culturel et économique. »",
+        "extra": "L’Irlande et le Portugal partagent un héritage atlantique qui dépasse les frontières modernes. Des vestiges archéologiques suggèrent des liens anciens entre l’Irlande et la péninsule Ibérique, qui reliaient les deux territoires à travers de vastes réseaux d’échanges atlantiques. Les relations diplomatiques officielles entre les deux pays ont été établies en 1942."
+      },
+      "es": {
+        "intro": [
+          "Una entrada de embajador del HIM Dub da acceso gratuito al festival a todas las personas con nacionalidad del país elegido.",
+          "Este año nos fijamos en Irlanda, una tierra de raíces antiguas, identidad cultural y una larga historia de resistencia al dominio extranjero."
+        ],
+        "story": [
+          "Mucho antes de que se trazaran las fronteras modernas, Irlanda albergaba antiguas sociedades celtas cuyas lenguas, tradiciones y mitología moldearon la identidad cultural de la isla durante siglos.",
+          "Esa identidad se enfrentó después a siglos de dominio colonial. Bajo el gobierno inglés y más tarde británico, se confiscaron tierras irlandesas en sucesivas colonizaciones llamadas plantations, se desplazaron comunidades y las leyes anticatólicas restringieron el acceso al poder político y económico.",
+          "Mediante las sucesivas colonizaciones y las Leyes Penales, las autoridades británicas debilitaron la sociedad gaélica tradicional, mientras la lengua y la cultura irlandesas sufrían siglos de declive. La abolición del Parlamento irlandés en 1801 redujo aún más la autonomía política de Irlanda.",
+          "Esas generaciones de desposesión, discriminación y dominio extranjero alimentaron la lucha por la autodeterminación y la preservación de la identidad irlandesa. En 1916, los republicanos irlandeses proclamaron una república independiente durante el Alzamiento de Pascua. Tres años después, el Ejército Republicano Irlandés (IRA), surgido de los Voluntarios Irlandeses, inició una campaña armada contra el dominio británico y se convirtió en una fuerza central de la Guerra de Independencia (1919–1921).",
+          "El Tratado de 1921 dio lugar al Estado Libre Irlandés en 1922, aunque mantuvo los vínculos constitucionales con la Corona británica. El 18 de abril de 1949, Irlanda se convirtió oficialmente en una república, puso fin a sus últimos vínculos constitucionales con la monarquía británica y salió de la Commonwealth.",
+          "Paralelamente a esa lucha política, el renacimiento cultural gaélico ayudó a preservar la lengua y la identidad irlandesas. La Liga Gaélica, fundada en 1893, desempeñó un papel importante en ese movimiento."
+        ],
+        "quote": "«Nunca podrá haber paz en Irlanda hasta que se retire la presencia británica, extranjera y opresiva, dejando que todo el pueblo irlandés, unido, gestione sus propios asuntos y decida su destino como pueblo soberano, libre de mente y cuerpo, distinto en lo físico, lo cultural y lo económico».",
+        "extra": "Irlanda y Portugal comparten un patrimonio atlántico que trasciende las fronteras modernas. Los vestigios arqueológicos apuntan a antiguos vínculos entre Irlanda y la península ibérica, que conectaban ambos territorios a través de redes más amplias de intercambio atlántico. Las relaciones diplomáticas formales entre los dos países se establecieron en 1942."
+      }
+    },
+    "argentina": {
+      "en": {
+        "intro": [
+          "An ambassador ticket at HIM Dub grants free access to the festival for all people from the chosen country.",
+          "This year, we turn our attention to Argentina, a land of ancient peoples, rebel music and a long struggle for memory, truth and justice."
+        ],
+        "story": [
+          "Long before the Spanish arrived, the lands of today’s Argentina were home to diverse Indigenous peoples, including the Diaguita, Guaraní, Qom, Wichí, Mapuche and Tehuelche.",
+          "Their histories and cultures long predate the Argentine nation, yet centuries of colonisation, territorial dispossession, forced assimilation and violence have profoundly disrupted their communities and ways of life.",
+          "Spanish colonisation brought conquest, forced labour and dispossession. Enslaved Africans contributed profoundly to Argentine culture, helping shape candombe and tango. Afro-Argentines fought for independence and helped build the nation, yet were later largely erased from its official history, which portrayed Argentina as white and European.",
+          "On 25 May 1810, the May Revolution began the break with Spain, followed by independence on 9 July 1816. José de San Martín helped liberate Chile and Peru. But independence was not fought by generals alone. María Remedios del Valle, an Afro-Argentine woman, fought alongside Belgrano’s army, earning the title Madre de la Patria (Mother of the Nation). Despite her bravery and sacrifices, she died in poverty and was largely forgotten.",
+          "Under the military dictatorship of 1976–1983, around 30,000 people were \"disappeared\". State terror crushed opposition and trade unions, paving the way for radical free-market reforms under Economy Minister José Alfredo Martínez de Hoz. In The Shock Doctrine, Naomi Klein explores how repression and economic restructuring worked together. From 1977, the Mothers of Plaza de Mayo marched every Thursday, demanding answers about their disappeared children. Their white headscarves became a symbol of resistance, and Nunca Más (Never Again) a national promise.",
+          "Today that promise is challenged. Since 2023, Javier Milei’s government has questioned the figure of 30,000 disappeared and promoted a narrative equating state terrorism with guerrilla violence, while cutting funding for human rights institutions. Yet memory resists: in March 2026, huge crowds marked the 50th anniversary of the coup, carrying the banner of the 30,000."
+        ],
+        "extra": "The word candombe comes from the prefix Ka and the word Ndombe in the Kimbundu language. This language belongs to the Bantu family of languages spoken in Angola, Congo and other parts of southern and central Africa."
+      },
+      "pt": {
+        "intro": [
+          "Um bilhete de embaixador no HIM Dub dá acesso gratuito ao festival a todas as pessoas do país escolhido.",
+          "Este ano, voltamos a nossa atenção para a Argentina, uma terra de povos ancestrais, de música rebelde e de uma longa luta pela memória, pela verdade e pela justiça."
+        ],
+        "story": [
+          "Muito antes da chegada dos espanhóis, as terras da atual Argentina eram o lar de diversos povos indígenas, entre os quais os Diaguita, Guarani, Qom, Wichí, Mapuche e Tehuelche.",
+          "As suas histórias e culturas são muito anteriores à nação argentina; no entanto, séculos de colonização, espoliação territorial, assimilação forçada e violência perturbaram profundamente as suas comunidades e os seus modos de vida.",
+          "A colonização espanhola trouxe conquista, trabalho forçado e espoliação. Os africanos escravizados contribuíram profundamente para a cultura argentina, ajudando a moldar o candombe e o tango. Os afro-argentinos lutaram pela independência e ajudaram a construir a nação, mas foram mais tarde, em grande parte, apagados da história oficial, que retratava a Argentina como branca e europeia.",
+          "A 25 de maio de 1810, a Revolução de Maio deu início à rutura com Espanha, a que se seguiu a independência, a 9 de julho de 1816. José de San Martín ajudou a libertar o Chile e o Peru. Mas a independência não foi feita apenas por generais. María Remedios del Valle, uma mulher afro-argentina, combateu ao lado do exército de Belgrano e ganhou o título de Madre de la Patria (Mãe da Pátria). Apesar da sua coragem e dos seus sacrifícios, morreu na pobreza e foi em grande parte esquecida.",
+          "Durante a ditadura militar de 1976–1983, cerca de 30 000 pessoas foram «desaparecidas». O terror de Estado esmagou a oposição e os sindicatos, abrindo caminho a reformas radicais de mercado livre sob o ministro da Economia José Alfredo Martínez de Hoz. Em A Doutrina do Choque, Naomi Klein analisa como a repressão e a reestruturação económica atuaram em conjunto. A partir de 1977, as Mães da Praça de Maio marcharam todas as quintas-feiras, exigindo respostas sobre os seus filhos desaparecidos. Os seus lenços brancos tornaram-se um símbolo de resistência, e o Nunca Más (Nunca Mais) uma promessa nacional.",
+          "Hoje, essa promessa é posta em causa. Desde 2023, o governo de Javier Milei tem questionado o número de 30 000 desaparecidos e promovido uma narrativa que equipara o terrorismo de Estado à violência da guerrilha, ao mesmo tempo que corta o financiamento das instituições de direitos humanos. Mas a memória resiste: em março de 2026, multidões assinalaram os 50 anos do golpe, empunhando a bandeira dos 30 000."
+        ],
+        "extra": "A palavra candombe vem do prefixo ka e da palavra ndombe, da língua quimbundo. Esta língua pertence à família das línguas bantas, faladas em Angola, no Congo e noutras regiões da África Central e Austral."
+      },
+      "fr": {
+        "intro": [
+          "Un billet ambassadeur du HIM Dub donne un accès gratuit au festival à toutes les personnes qui ont la nationalité du pays choisi.",
+          "Cette année, nous nous tournons vers l’Argentine, terre de peuples ancestraux, de musiques rebelles et d’une longue lutte pour la mémoire, la vérité et la justice."
+        ],
+        "story": [
+          "Bien avant l’arrivée des Espagnols, les terres de l’actuelle Argentine abritaient de nombreux peuples autochtones, notamment les Diaguita, les Guarani, les Qom, les Wichí, les Mapuche et les Tehuelche.",
+          "Leurs histoires et leurs cultures sont bien antérieures à la nation argentine. Des siècles de colonisation, de spoliation des terres, d’assimilation forcée et de violence ont profondément bouleversé leurs communautés et leurs modes de vie.",
+          "La colonisation espagnole a apporté conquête, travail forcé et dépossession. Les Africains réduits en esclavage ont profondément marqué la culture argentine et contribué à façonner le candombe et le tango. Les Afro-Argentins ont lutté pour l’indépendance et aidé à construire le pays, avant d’être en grande partie effacés d’une histoire officielle qui présentait l’Argentine comme blanche et européenne.",
+          "Le 25 mai 1810, la révolution de Mai a amorcé la rupture avec l’Espagne, suivie de l’indépendance le 9 juillet 1816. José de San Martín a contribué à libérer le Chili et le Pérou. Cette indépendance doit aussi beaucoup à d’autres figures. María Remedios del Valle, une femme afro-argentine, a combattu aux côtés de l’armée de Belgrano et reçu le titre de Madre de la Patria, « Mère de la patrie ». Malgré son courage et ses sacrifices, elle est morte dans la pauvreté et a été en grande partie oubliée.",
+          "Sous la dictature militaire de 1976 à 1983, environ 30 000 personnes ont été victimes de disparition forcée. La terreur d’État a écrasé l’opposition et les syndicats, ouvrant la voie aux réformes radicales du libre marché sous le ministre de l’Économie José Alfredo Martínez de Hoz. Dans La Stratégie du choc, Naomi Klein analyse le lien entre la répression et la restructuration économique. À partir de 1977, les Mères de la place de Mai ont manifesté tous les jeudis pour demander des réponses sur leurs enfants disparus. Leurs foulards blancs sont devenus un symbole de résistance et Nunca Más, « Plus jamais », une promesse nationale.",
+          "Cette promesse est aujourd’hui remise en question. Depuis 2023, le gouvernement de Javier Milei a contesté le chiffre de 30 000 disparus, défendu un récit qui met sur le même plan le terrorisme d’État et la violence de la guérilla et réduit le financement des institutions de défense des droits humains. La mémoire résiste : en mars 2026, des foules ont marqué le cinquantenaire du coup d’État en brandissant la bannière des 30 000."
+        ],
+        "extra": "Le mot candombe vient du préfixe ka et du mot ndombe en kimbundu. Cette langue appartient à la famille des langues bantoues, parlées en Angola, au Congo et dans d’autres régions d’Afrique centrale et australe."
+      },
+      "es": {
+        "intro": [
+          "Una entrada de embajador del HIM Dub da acceso gratuito al festival a todas las personas con nacionalidad del país elegido.",
+          "Este año nos fijamos en Argentina, una tierra de pueblos ancestrales, música rebelde y una larga lucha por la memoria, la verdad y la justicia."
+        ],
+        "story": [
+          "Mucho antes de la llegada de los españoles, las tierras de la actual Argentina eran el hogar de diversos pueblos indígenas, entre ellos los diaguitas, guaraníes, qom, wichís, mapuches y tehuelches.",
+          "Sus historias y culturas son muy anteriores a la nación argentina. Siglos de colonización, despojo territorial, asimilación forzada y violencia alteraron profundamente sus comunidades y formas de vida.",
+          "La colonización española trajo conquista, trabajo forzado y despojo. Los africanos esclavizados hicieron aportes profundos a la cultura argentina y ayudaron a dar forma al candombe y al tango. Los afroargentinos lucharon por la independencia y ayudaron a construir el país, aunque más tarde fueron en gran medida borrados de la historia oficial, que retrataba a Argentina como blanca y europea.",
+          "El 25 de mayo de 1810, la Revolución de Mayo inició la ruptura con España, a la que siguió la independencia el 9 de julio de 1816. José de San Martín ayudó a liberar Chile y Perú. En la independencia también tuvieron un papel decisivo otras figuras. María Remedios del Valle, una mujer afroargentina, combatió junto al ejército de Belgrano y se ganó el título de Madre de la Patria. A pesar de su valentía y sus sacrificios, murió en la pobreza y quedó en gran medida en el olvido.",
+          "Durante la dictadura militar de 1976 a 1983, alrededor de 30 000 personas fueron víctimas de desaparición forzada. El terrorismo de Estado aplastó a la oposición y a los sindicatos y abrió el camino a reformas radicales de libre mercado bajo el ministro de Economía José Alfredo Martínez de Hoz. En La doctrina del shock, Naomi Klein analiza cómo actuaron juntas la represión y la reestructuración económica. Desde 1977, las Madres de Plaza de Mayo marcharon cada jueves para exigir respuestas sobre sus hijos desaparecidos. Sus pañuelos blancos se convirtieron en un símbolo de resistencia y Nunca Más, en una promesa nacional.",
+          "Hoy se cuestiona esa promesa. Desde 2023, el gobierno de Javier Milei ha puesto en duda la cifra de 30 000 desaparecidos, promovido un relato que equipara el terrorismo de Estado con la violencia guerrillera y recortado la financiación de las instituciones de derechos humanos. La memoria resiste: en marzo de 2026, multitudes conmemoraron el cincuentenario del golpe y alzaron la bandera de los 30 000."
+        ],
+        "extra": "La palabra candombe proviene del prefijo ka y de la palabra ndombe, de la lengua kimbundu. Esta lengua pertenece a la familia de lenguas bantúes que se hablan en Angola, Congo y otras regiones de África central y austral."
+      }
+    }
+  }
+}

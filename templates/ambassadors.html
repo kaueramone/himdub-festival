@@ -1,44 +1,111 @@
-{% extends "base.html" %}
-{% block title %}{{ _('Embaixadores') }} — HIM Dub Festival{% endblock %}
+{% extends 'base.html' %}
+{% block title %}{{ ambassador_label(nation or 'title') }} · HIM Dub Festival{% endblock %}
+{% block body_class %}ambassador-shell{% endblock %}
+{% block head %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/ambassadors.css', v=asset_version) }}" data-turbo-track="dynamic">
+{% endblock %}
+
+{% macro art(name, css='', alt='', lazy=true) -%}
+  <img class="{{ css }}" src="{{ url_for('static', filename='img/ambassadors/' ~ name ~ '.webp') }}"
+       alt="{{ alt }}" {% if lazy %}loading="lazy"{% endif %} decoding="async">
+{%- endmacro %}
+
+{% macro country_link(key, design) -%}
+  <a class="ambassador-link ambassador--{{ key }}" href="{{ url_for('main.ambassador_country', nation=key) }}">
+    {{ art(design.scene, 'ambassador-link__scene') }}
+    {{ art(design.layers[1], 'ambassador-link__piece') }}
+    <span class="ambassador-link__label"><span>{{ ambassador_label(key) }}</span><span class="ambassador-link__arrow" aria-hidden="true">↗</span></span>
+  </a>
+{%- endmacro %}
+
+{% macro chapter(section) -%}
+  <section class="ambassador-chapter{{ ' ambassador-chapter--illustrated' if section.images }}">
+    <div>
+      <h2>{{ section.title }}</h2>
+      {% for paragraph in section.paragraphs %}<p>{{ paragraph }}</p>{% endfor %}
+    </div>
+    {% if section.images %}
+      <div class="ambassador-chapter__images">
+        {% for image in section.images %}
+          <figure>
+            {{ art(image) }}
+            <figcaption>{{ image_caption(image) }}</figcaption>
+          </figure>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </section>
+{%- endmacro %}
 
 {% block content %}
-
-<section class="page-hero page-hero--ambassadors">
-  <div class="container" data-reveal>
-    <p class="eyebrow">{{ _('Embaixadores') }}</p>
-    <h1>{{ _('A voz do HIM Dub, um pouco por todo o mundo') }}</h1>
-    <p class="page-hero__lede">
-      {{ _('Os nossos embaixadores levam o espírito do festival além-fronteiras, criando pontes entre Portugal e comunidades como o Japão, a Jamaica e São Tomé e Príncipe.') }}
-    </p>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container">
-    <div class="ambassador-grid">
-      <div class="ambassador-card" data-reveal>
-        <span class="ambassador-card__flag">🇯🇵</span>
-        <h3>{{ _('Ásia') }}</h3>
-        <p>{{ _('Ligação à comunidade sound system japonesa e asiática.') }}</p>
-      </div>
-      <div class="ambassador-card" data-reveal data-reveal-delay="80">
-        <span class="ambassador-card__flag">🇯🇲</span>
-        <h3>{{ _('Jamaica') }}</h3>
-        <p>{{ _('Raízes da cultura reggae e dub, na origem do movimento.') }}</p>
-      </div>
-      <div class="ambassador-card" data-reveal data-reveal-delay="160">
-        <span class="ambassador-card__flag">🇸🇹</span>
-        <h3>{{ _('São Tomé e Príncipe') }}</h3>
-        <p>{{ _('Comunidade lusófona que partilha o espírito do festival em África.') }}</p>
-      </div>
+<div class="ambassador-page{% if nation %} ambassador--{{ nation }}{% endif %}">
+  {% if nation %}
+    <div class="ambassador-frame">
+      <a class="ambassador-back" href="{{ url_for('main.ambassadors') }}"><span aria-hidden="true">←</span> {{ ambassador_label('title') }}</a>
+      <article class="ambassador-paper">
+        <header class="ambassador-country">
+          <div class="ambassador-country__heading">
+            <p class="ambassador-kicker">{{ ambassador_label('nations') }} <span aria-hidden="true">/</span> 2027</p>
+            <h1>{{ ambassador_label(nation) }}</h1>
+            <div class="ambassador-country__intro">
+              {% for paragraph in intro %}<p>{{ paragraph }}</p>{% endfor %}
+            </div>
+            <a class="ambassador-country__ticket" href="#bilhete">{{ ambassador_label('ticket_link') }} <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="ambassador-collage" aria-hidden="true">
+            {{ art(design.scene, 'ambassador-collage__scene', lazy=false) }}
+            {% for layer in design.layers %}
+              {{ art(layer, 'ambassador-collage__layer ambassador-collage__layer--' ~ loop.index, lazy=false) }}
+            {% endfor %}
+            <img class="ambassador-collage__imprint" src="{{ url_for('static', filename='img/logo-him-dub.png') }}" alt="">
+          </div>
+        </header>
+        {% if quote %}
+          <figure class="ambassador-quote">
+            <blockquote>{{ quote }}</blockquote>
+            <figcaption>Bobby Sands</figcaption>
+          </figure>
+        {% endif %}
+        <div class="ambassador-story">
+          {% for section in story_sections %}{{ chapter(section) }}{% endfor %}
+          {% if extra %}{{ chapter(extra) }}{% endif %}
+        </div>
+      </article>
     </div>
-
-    <div class="highlight-box" data-reveal>
-      <h2>{{ _('Queres ser embaixador?') }}</h2>
-      <p>{{ _('Se sentes que representas o espírito do HIM Dub na tua comunidade, escreve-nos.') }}</p>
-      <a href="mailto:contact@himdubfestival.com?subject=Ambassador Program" class="btn btn--primary">{{ _('Contactar') }}</a>
+  {% else %}
+    <div class="ambassador-frame ambassador-landing">
+      <header class="ambassador-landing__heading">
+        <p class="ambassador-kicker">HIM Dub Festival <span aria-hidden="true">/</span> 2027</p>
+        <h1>{{ ambassador_label('title') }}</h1>
+        <p class="ambassador-landing__intro">{{ home_intro }}</p>
+      </header>
+      <nav class="ambassador-links" aria-label="{{ ambassador_label('nations') }}">
+        {% for key, layout in nations.items() %}{{ country_link(key, layout) }}{% endfor %}
+      </nav>
     </div>
-  </div>
-</section>
+  {% endif %}
 
+  <div class="ambassador-frame">
+    <section class="ambassador-ticket" id="bilhete">
+      <div>
+        <p class="ambassador-kicker">HIM Dub Festival</p>
+        <h2>{{ ticket_title }}</h2>
+      </div>
+      <ol>
+        {% for step in ticket_steps %}
+          {% set before, placeholder, after = step.partition('%(email)s') %}
+          <li>{{ before }}{% if placeholder %}<a href="mailto:{{ ticket_email }}">{{ ticket_email }}</a>{{ after }}{% endif %}</li>
+        {% endfor %}
+      </ol>
+    </section>
+    {% if nation %}
+      <nav class="ambassador-other" aria-label="{{ ambassador_label('other_nations') }}">
+        <h2>{{ ambassador_label('other_nations') }}</h2>
+        <div class="ambassador-links ambassador-links--other">
+          {% for key, layout in nations.items() if key != nation %}{{ country_link(key, layout) }}{% endfor %}
+        </div>
+      </nav>
+    {% endif %}
+  </div>
+</div>
 {% endblock %}

@@ -7,6 +7,7 @@ from sqlalchemy.orm.exc import StaleDataError
 from werkzeug.exceptions import HTTPException
 from extensions import db
 from models import SitePage
+from ambassadors import AMBASSADORS_SLUG, init_ambassadors
 
 MAX_CARDS = 24
 CARD_TITLE_LIMIT = 120
@@ -26,12 +27,14 @@ def navigation_context():
     if request.blueprint not in ('main', 'shop', 'customer', 'gallery_public') and request.endpoint != 'admin.page_preview':
         return {}
     # One query per render, shared by desktop, mobile and footer; no stale menu cache.
-    return {'site_navigation': SitePage.query.filter_by(published=True).order_by(
+    return {'site_navigation': SitePage.query.filter_by(published=True).filter(
+        SitePage.slug != AMBASSADORS_SLUG).order_by(
         SitePage.sort_order, SitePage.id).all()}
 
 
 def init_pages(admin_bp, main_bp, admin_required):
     from cms import audit, image_input, safe_url, upload_image
+    init_ambassadors(main_bp)
 
     @main_bp.get('/pages/<slug>')
     def custom_page(slug):
@@ -42,13 +45,15 @@ def init_pages(admin_bp, main_bp, admin_required):
     @admin_required
     def pages():
         return render_template('admin/pages.html', pages=SitePage.query.order_by(
-            SitePage.sort_order, SitePage.id).all())
+            SitePage.sort_order, SitePage.id).all(), ambassadors_slug=AMBASSADORS_SLUG)
 
     @admin_bp.route('/pages/new', methods=['GET', 'POST'])
     @admin_bp.route('/pages/<int:page_id>/edit', methods=['GET', 'POST'])
     @admin_required
     def edit_page(page_id=None):
         page = db.get_or_404(SitePage, page_id) if page_id else None
+        if page and page.slug == AMBASSADORS_SLUG:
+            return redirect(url_for('admin.page_preview', page_id=page.id))
         values = request.form if request.method == 'POST' else (
             {column.name: getattr(page, column.name) for column in SitePage.__table__.columns}
             if page else {})
@@ -109,6 +114,8 @@ def init_pages(admin_bp, main_bp, admin_required):
             slug = re.sub(r'[^a-z0-9]+', '-', slug).strip('-')[:80].rstrip('-')
         if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', slug) or len(slug) > 80:
             return editor('No endereço, usa letras minúsculas sem acentos, números e hífen (até 80 caracteres).', 400)
+        if slug == AMBASSADORS_SLUG:
+            return editor('O endereço embaixadores já tem uma página própria. Escolhe outro.', 400)
         duplicate = SitePage.query.filter_by(slug=slug).first()
         if duplicate and (not page or duplicate.id != page.id):
             return editor('Já existe uma página com esse endereço. Escolhe outro.', 400)
@@ -173,6 +180,7 @@ def init_pages(admin_bp, main_bp, admin_required):
 
 def page_response(page, preview=False):
     response = render_template('custom_page.html', page=page, preview=preview,
+        archived=page.slug == AMBASSADORS_SLUG,
         page_settings={'mode': page.mode, 'image_url': page.background_image,
                        'color_start': page.color_start, 'color_end': page.color_end})
     from flask import make_response

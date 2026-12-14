@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/managed.css',v=asset_version) }}" data-turbo-track="reload">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/public_updates.css',v=asset_version) }}" data-turbo-track="reload">
+  {% block head %}{% endblock %}
   {% if page_settings and page_settings.mode!='original' %}<style data-turbo-track="dynamic">
     body.custom-page-bg::before { {% if page_settings.mode=='image' %}background:linear-gradient(#0008,#0009),url("{{ page_settings.image_url }}") center/cover no-repeat;{% elif page_settings.mode=='gradient' %}background:linear-gradient(135deg,{{ page_settings.color_start }},{{ page_settings.color_end }});{% else %}background:{{ page_settings.color_start }};{% endif %} }
   </style>{% endif %}
@@ -54,6 +55,7 @@
             <a href="{{ url_for('main.faq') }}">{{ _('FAQ') }}</a>
             <a href="{{ url_for('main.sustainability') }}">{{ _('Sustentabilidade') }}</a>
             <a href="{{ url_for('main.partners') }}">{{ _('Parceiros') }}</a>
+            <a href="{{ url_for('main.ambassadors') }}">{{ ambassador_label('title') }}</a>
             <a href="{{ url_for('main.contact') }}">{{ _('Contactos') }}</a>
             {% for page in site_navigation|default([]) if page.in_infos %}<a href="{{ url_for('main.custom_page',slug=page.slug) }}">{{ translate_public(page.nav_label or page.title) }}</a>{% endfor %}
           </div>
@@ -94,6 +96,7 @@
     <a href="{{ url_for('main.faq') }}">{{ _('FAQ') }}</a>
     <a href="{{ url_for('main.sustainability') }}">{{ _('Sustentabilidade') }}</a>
     <a href="{{ url_for('main.partners') }}">{{ _('Parceiros') }}</a>
+    <a href="{{ url_for('main.ambassadors') }}">{{ ambassador_label('title') }}</a>
     <a href="{{ url_for('main.contact') }}">{{ _('Contactos') }}</a>
     {% for page in site_navigation|default([]) if page.in_header or page.in_infos %}<a href="{{ url_for('main.custom_page',slug=page.slug) }}">{{ translate_public(page.nav_label or page.title) }}</a>{% endfor %}
     {% if request.blueprint in ('main', 'shop') %}

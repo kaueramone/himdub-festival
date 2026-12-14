@@ -1,7 +1,18 @@
 {% extends 'base.html' %}
 {% block title %}{{ translate_public(page.title) }} · HIM Dub Festival{% endblock %}
 {% block content %}
-{% if preview %}<aside class="custom-page-preview" role="status"><strong>Pré-visualização privada · {{ 'Página publicada' if page.published else 'Rascunho' }}</strong><span>Esta vista só está disponível para administradores. Mostra a última versão guardada.</span><a class="btn btn--outline" href="{{ url_for('admin.edit_page',page_id=page.id) }}">← Voltar à edição</a></aside>{% endif %}
+{% if preview %}<aside class="custom-page-preview" role="status">
+  {% if archived %}
+    <strong>Arquivo privado · Embaixadores</strong>
+    <span>Esta é a versão anterior guardada pela equipa.</span>
+    <a class="btn btn--outline" href="{{ url_for('main.ambassadors') }}">Ver nova página ↗</a>
+    <a class="btn btn--outline" href="{{ url_for('admin.pages') }}">← Páginas</a>
+  {% else %}
+    <strong>Pré-visualização privada · {{ 'Página publicada' if page.published else 'Rascunho' }}</strong>
+    <span>Esta vista só está disponível para administradores. Mostra a última versão guardada.</span>
+    <a class="btn btn--outline" href="{{ url_for('admin.edit_page',page_id=page.id) }}">← Voltar à edição</a>
+  {% endif %}
+</aside>{% endif %}
 <div class="custom-page">
   <section class="page-hero custom-page__hero">
     <div class="container">
