@@ -14,7 +14,7 @@
 <label>Endereço de destino<input name="link_url" value="{{ item.link_url }}" maxlength="500" placeholder="/the-map ou https://..."></label>
 <label>Texto do botão (opcional)<input name="link_label" value="{{ item.link_label }}" maxlength="80"></label>
 {% endif %}
-{% if item.kind=='way' %}<label>Candidaturas<select name="status"><option value="closed" {% if item.status=='closed' %}selected{% endif %}>Inscrições encerradas</option><option value="open" {% if item.status=='open' %}selected{% endif %}>Inscrições abertas</option></select></label><p class="app-hint">Quando estão abertas, o botão usa o endereço de destino indicado. Sem endereço, abre um email para a organização.</p>{% endif %}
+{% if item.kind=='way' %}<label>Candidaturas<select name="status"><option value="closed" {% if item.status=='closed' %}selected{% endif %}>Inscrições em breve</option><option value="open" {% if item.status=='open' %}selected{% endif %}>Inscrições abertas</option></select></label><p class="app-hint">Quando estão abertas, o botão usa o endereço de destino indicado. Sem endereço, abre um email para a organização.</p>{% endif %}
 {% if item.kind=='eco' %}<label>Cor do marcador<input name="color" type="color" value="{{ item.color }}"></label>{% endif %}
 {% if item.kind=='partner' %}<label>Grupo<select name="group">{% for key,label in groups.items() %}<option value="{{ key }}" {% if item.group==key %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>{% endif %}
 {% if item.kind=='contact' %}<label>Email de contacto<input name="email" type="email" value="{{ item.email }}" maxlength="180" required></label>{% endif %}

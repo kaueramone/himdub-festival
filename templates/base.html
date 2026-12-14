@@ -55,8 +55,10 @@
             <a href="{{ url_for('main.sustainability') }}">{{ _('Sustentabilidade') }}</a>
             <a href="{{ url_for('main.partners') }}">{{ _('Parceiros') }}</a>
             <a href="{{ url_for('main.contact') }}">{{ _('Contactos') }}</a>
+            {% for page in site_navigation|default([]) if page.in_infos %}<a href="{{ url_for('main.custom_page',slug=page.slug) }}">{{ translate_public(page.nav_label or page.title) }}</a>{% endfor %}
           </div>
         </div>
+        {% for page in site_navigation|default([]) if page.in_header %}<a href="{{ url_for('main.custom_page',slug=page.slug) }}">{{ translate_public(page.nav_label or page.title) }}</a>{% endfor %}
       </nav>
 
       {% if request.blueprint in ('main', 'shop') %}
@@ -93,6 +95,7 @@
     <a href="{{ url_for('main.sustainability') }}">{{ _('Sustentabilidade') }}</a>
     <a href="{{ url_for('main.partners') }}">{{ _('Parceiros') }}</a>
     <a href="{{ url_for('main.contact') }}">{{ _('Contactos') }}</a>
+    {% for page in site_navigation|default([]) if page.in_header or page.in_infos %}<a href="{{ url_for('main.custom_page',slug=page.slug) }}">{{ translate_public(page.nav_label or page.title) }}</a>{% endfor %}
     {% if request.blueprint in ('main', 'shop') %}
       <div class="lang-switch lang-switch--mobile">
         {% for code in languages %}

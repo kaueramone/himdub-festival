@@ -386,3 +386,6 @@ msgstr "Pago confirmado. Tus billetes han sido emitidos."
 #. Reviewed payment status and order resumption
 msgid "Encomenda"
 msgstr "Pedido"
+
+msgid "Inscrições em breve"
+msgstr "Inscripciones próximamente"

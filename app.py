@@ -54,6 +54,8 @@ def create_app():
     db.init_app(app)
     from cms import page_context
     app.context_processor(page_context)
+    from site_pages import navigation_context
+    app.context_processor(navigation_context)
     Babel(app, locale_selector=get_locale)
 
     @app.before_request

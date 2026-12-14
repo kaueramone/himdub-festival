@@ -30,7 +30,7 @@
             {% if way.status == "open" %}
               <span class="badge badge--open">{{ _('Inscrições abertas') }}</span>
             {% else %}
-              <span class="badge badge--closed">{{ _('Inscrições encerradas') }}</span>
+              <span class="badge badge--closed">{{ _('Inscrições em breve') }}</span>
             {% endif %}
           </div>
           {% if way.image_url %}<img class="way-card__image" src="{{ way.image_url }}" alt="" loading="lazy">{% endif %}<p>{{ way.text }}</p>

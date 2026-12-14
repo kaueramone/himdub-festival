@@ -290,6 +290,29 @@ class AdminEnrollment(db.Model):
     expires_at = db.Column(db.DateTime, nullable=False)
 
 
+class SitePage(db.Model):
+    __tablename__ = "site_pages"
+    id = db.Column(db.Integer, primary_key=True)
+    slug = db.Column(db.String(80), unique=True, nullable=False)
+    title = db.Column(db.String(180), nullable=False)
+    body = db.Column(db.Text, default="", nullable=False)
+    image_url = db.Column(db.String(500), default="", nullable=False)
+    link_url = db.Column(db.String(500), default="", nullable=False)
+    link_label = db.Column(db.String(80), default="Saber mais", nullable=False)
+    nav_label = db.Column(db.String(60), default="", nullable=False)
+    in_header = db.Column(db.Boolean, default=False, nullable=False)
+    in_infos = db.Column(db.Boolean, default=False, nullable=False)
+    in_footer = db.Column(db.Boolean, default=False, nullable=False)
+    sort_order = db.Column(db.Integer, default=0, nullable=False)
+    published = db.Column(db.Boolean, default=False, nullable=False)
+    mode = db.Column(db.String(16), default="original", nullable=False)
+    background_image = db.Column(db.String(500), default="", nullable=False)
+    color_start = db.Column(db.String(7), default="#171f22", nullable=False)
+    color_end = db.Column(db.String(7), default="#071d16", nullable=False)
+    version = db.Column(db.Integer, default=1, nullable=False)
+    __mapper_args__ = {"version_id_col": version}
+
+
 class PageAppearance(db.Model):
     __tablename__ = "page_appearances"
     key = db.Column(db.String(40), primary_key=True)

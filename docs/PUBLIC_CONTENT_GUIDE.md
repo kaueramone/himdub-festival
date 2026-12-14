@@ -95,3 +95,21 @@ mantêm o seu mecanismo separado. Não é apresentada uma certificação RGPD.
 - LibreTranslate: https://docs.libretranslate.com/
 - GitHub Actions gratuito: https://docs.github.com/en/billing/concepts/product-billing/github-actions
 - Base de países em domínio público: https://github.com/sapics/ip-location-db/tree/main/user-country
+
+
+## Criar páginas novas (14 de dezembro de 2026)
+
+Administração → Páginas → Criar página. Conteúdos continua a gerir os blocos das páginas originais.
+
+1. Escrever título e texto; adicionar fotografia e botão se necessário. O endereço é gerado a partir do título, por exemplo `/pages/como-chegar`, e fica fixo depois da primeira gravação para preservar ligações partilhadas.
+2. Escolher as ligações no menu superior, no submenu Informações e/ou no rodapé. As escolhas são independentes; o menu mobile agrega as duas primeiras sem repetir a página. O nome da ligação e a ordem são editáveis.
+3. Escolher fundo padrão, imagem, cor ou degradé. As imagens são validadas, otimizadas e guardadas no Bunny pelo fluxo existente. Não é permitido HTML executável ou CSS livre.
+4. Manter Rascunho e usar Guardar e pré-visualizar para rever. Os dois botões guardam o estado escolhido. Para publicar, mudar o estado para Publicada e guardar. Para retirar a página e todas as suas ligações, voltar a Rascunho.
+
+A pré-visualização exige conta de Administrador; Staff e Customer Service não podem editar nem pré-visualizar. Não partilhar o endereço privado de administração com visitantes. Rascunhos devolvem 404 no endereço público, não entram nas fontes de tradução e não aparecem nos menus. Uma página publicada sem opções de menu continua pública pela ligação direta; não é uma página privada. Evitar documentos confidenciais: imagens no CDN têm ligação própria pública, tal como os restantes conteúdos editoriais.
+
+O conteúdo publicado entra na tarefa de tradução existente (EN/FR/ES). Aplicam-se os mesmos tempos de atualização e revisão. A página tem os modelos e cores do festival; não é um construtor livre de layouts.
+
+Alteração técnica aditiva: nova tabela `site_pages`, criada pelo `db-upgrade` existente, sem alterar encomendas ou conteúdos antigos. Cópia de segurança antes do deploy. Reverter o código mantém a tabela e os dados das páginas; a versão anterior deixa de as apresentar. A edição usa controlo de versão para evitar sobrescritas concorrentes e registo de auditoria. As respostas públicas não são guardadas em cache, para que a despublicação retire imediatamente os acessos nas respostas seguintes.
+
+Os avisos de candidaturas não abertas em Participate passam a «Inscrições em breve», com versões EN/FR/ES revistas. Os destinos e o estado funcional das candidaturas mantêm-se.

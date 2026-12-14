@@ -67,7 +67,7 @@ def gettext(source, **variables):
 def public_sources():
     """Explicit allowlist of public editorial sources, not rendered HTML."""
     from babel.messages.pofile import read_po
-    from models import NativeContent, PageBlock, Product, GalleryAlbum
+    from models import NativeContent, PageBlock, Product, GalleryAlbum, SitePage
     from content_catalog import DEFAULT_CONTENT
     path = Path(current_app.root_path) / 'translations/en/LC_MESSAGES/messages.po'
     with path.open('rb') as stream:
@@ -85,6 +85,8 @@ def public_sources():
             sources.update(item.get(field, '') for field in ('title', 'text', 'link_label'))
     for block in PageBlock.query.filter_by(published=True):
         sources.update((block.title, block.text, block.link_label))
+    for page in SitePage.query.filter_by(published=True):
+        sources.update((page.title, page.body, page.nav_label, page.link_label if page.link_url else ''))
     for product in Product.query.filter_by(is_active=True):
         sources.update((product.name, product.short_description, product.description))
     for album in GalleryAlbum.query.filter_by(published=True,deleted_at=None):

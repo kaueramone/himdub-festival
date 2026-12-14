@@ -2045,3 +2045,6 @@ msgstr "Payment confirmed. Your tickets have been issued."
 #. Reviewed payment status and order resumption
 msgid "Encomenda"
 msgstr "Order"
+
+msgid "Inscrições em breve"
+msgstr "Applications opening soon"
