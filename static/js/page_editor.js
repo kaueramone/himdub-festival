@@ -26,6 +26,13 @@
     title.focus();
   });
 
+  list.addEventListener('change', (event) => {
+    if (event.target.name !== 'card_image') return;
+    const card = event.target.closest('[data-page-card]');
+    const hasImage = event.target.files.length || card.querySelector('[name="card_image_source"]').value;
+    card.querySelector('[data-card-action="remove-image"]').hidden = !hasImage;
+  });
+
   list.addEventListener('click', (event) => {
     const button = event.target.closest('[data-card-action]');
     if (!button) return;
@@ -37,6 +44,16 @@
       case 'down':
         card.nextElementSibling.after(card);
         break;
+      case 'remove-image': {
+        const file = card.querySelector('[name="card_image"]');
+        file.value = '';
+        card.querySelector('[name="card_image_source"]').value = '';
+        card.querySelector('[name="card_image_alt"]').value = '';
+        card.querySelector('[data-card-image-preview]')?.remove();
+        button.hidden = true;
+        file.focus();
+        return;
+      }
       case 'remove': {
         const neighbour = card.nextElementSibling || card.previousElementSibling;
         card.remove();

@@ -4,10 +4,17 @@
   <legend>Cartão <span data-card-number></span></legend>
   <label>Título do cartão<input name="card_title" maxlength="{{ card_title_limit }}" value="{{ card.title }}"></label>
   <label>Texto do cartão<textarea name="card_text" rows="4" maxlength="{{ card_text_limit }}">{{ card.text }}</textarea></label>
+  <div class="page-editor-card-image">
+    <input type="hidden" name="card_image_source" value="{{ card.image_source | default('') }}">
+    {% if card.image_url %}<img class="admin-preview" src="{{ card.image_url }}" alt="Imagem atual do cartão" data-card-image-preview>{% endif %}
+    <label>Imagem do cartão (opcional)<input type="file" name="card_image" accept="image/jpeg,image/png,image/webp"></label>
+    <label>Descrição da imagem para acessibilidade (opcional)<input name="card_image_alt" maxlength="{{ card_alt_limit }}" value="{{ card.image_alt | default('') }}"></label>
+    <button class="btn btn--outline" type="button" data-card-action="remove-image" {% if not card.image_url %}hidden{% endif %}>Remover imagem</button>
+  </div>
   <div class="app-row-actions">
     <button class="btn btn--outline" type="button" data-card-action="up">Subir</button>
     <button class="btn btn--outline" type="button" data-card-action="down">Descer</button>
-    <button class="btn btn--outline" type="button" data-card-action="remove">Remover</button>
+    <button class="btn btn--outline" type="button" data-card-action="remove">Remover cartão</button>
   </div>
 </fieldset>
 {% endmacro %}
@@ -22,8 +29,9 @@
 <label>Introdução (opcional)<textarea name="body" rows="6" maxlength="20000" placeholder="Escreve um texto curto para apresentar a página.">{{ values.get('body','') }}</textarea></label>
 <div class="page-editor-cards" data-page-cards data-max-cards="{{ max_cards }}">
   <h3>Cartões de conteúdo</h3>
-  <p class="app-hint">Cria um cartão para cada tema. Se já escreveste o texto na introdução, podes mover os parágrafos para os cartões.</p>
+  <p class="app-hint">Cria um cartão por tema. Se um cartão já tiver imagem, escolhe outro ficheiro para a substituir.</p>
   <input type="hidden" name="cards_editor" value="1">
+  <input type="hidden" name="card_images_editor" value="1">
   <div class="page-editor-cards" data-card-list>
     {% for card in cards %}{{ card_fields(card) }}{% endfor %}
   </div>

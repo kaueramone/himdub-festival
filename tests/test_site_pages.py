@@ -1,5 +1,9 @@
 """Publishing, private previews and navigation tested without production data."""
+import io
+import os
 import unittest
+from unittest.mock import Mock, patch
+from PIL import Image
 import test_admin_autonomy as autonomy
 from extensions import db
 from models import SitePage
@@ -99,6 +103,47 @@ class SitePagesTests(unittest.TestCase):
         self.assertEqual(SitePage.query.count(),1)
         self.assertEqual(self.client.get('/tickets').status_code,200)
         self.assertEqual(self.post('/admin/pages/new',{**self.fields(),'slug':'../admin'}).status_code,400)
+
+    def test_card_image_can_be_uploaded_kept_after_reorder_and_removed(self):
+        image = io.BytesIO()
+        Image.new('RGB', (16, 16), 'green').save(image, format='PNG')
+        image.seek(0)
+        self.login()
+        fields = {**self.fields(), 'cards_editor': '1', 'card_images_editor': '1',
+                  'card_title': ['Comboios', 'Autocarros'], 'card_text': ['', ''],
+                  'card_image_source': ['', ''], 'card_image_alt': ['Estação de comboios', '']}
+        storage = {'BUNNY_STORAGE_ZONE': 'synthetic-zone', 'BUNNY_STORAGE_PASSWORD': 'test-only'}
+        with patch.dict(os.environ, storage), patch.dict(
+                self.app.config, {'CDN_BASE_URL': 'https://synthetic.b-cdn.net'}), patch(
+                'requests.put', return_value=Mock(status_code=201)) as upload:
+            response = self.post('/admin/pages/new', {**fields,
+                'card_image': [(image, 'station.png'), (io.BytesIO(), '')]})
+            self.assertEqual(response.status_code, 302)
+            upload.assert_called_once()
+            self.assertTrue(upload.call_args.kwargs['data'].startswith(b'RIFF'))
+        page = SitePage.query.one()
+        image_url = page.cards[0]['image_url']
+        path = f'/admin/pages/{page.id}/edit'
+        preview = self.client.get(f'/admin/pages/{page.id}/preview').get_data(as_text=True)
+        self.assertIn(f'src="{image_url}" alt="Estação de comboios"', preview)
+
+        reordered = {**fields, 'version': page.version, 'status': 'published',
+                     'card_title': ['Autocarros', 'Comboios'],
+                     'card_image_source': ['', '0'], 'card_image_alt': ['', 'Estação de comboios'],
+                     'card_image': [(io.BytesIO(), ''), (io.BytesIO(), '')]}
+        self.assertEqual(self.post(path, reordered).status_code, 302)
+        db.session.refresh(page)
+        self.assertFalse(page.cards[0].get('image_url'))
+        self.assertEqual(page.cards[1]['image_url'], image_url)
+        from auto_translation import public_sources
+        self.assertIn('Estação de comboios', public_sources())
+
+        removal = {**reordered, 'version': page.version, 'card_image_source': ['', ''],
+                   'card_image_alt': ['', ''], 'card_image': [(io.BytesIO(), ''), (io.BytesIO(), '')]}
+        self.assertEqual(self.post(path, removal).status_code, 302)
+        public = self.client.get('/pages/como-chegar').get_data(as_text=True)
+        self.assertNotIn(image_url, public)
+        self.assertIn('Comboios', public)
 
     def test_authorization_csrf_and_stale_edits(self):
         self.login(role='customer_service')

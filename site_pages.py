@@ -4,12 +4,22 @@ import unicodedata
 from flask import flash, redirect, render_template, request, url_for
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm.exc import StaleDataError
+from werkzeug.exceptions import HTTPException
 from extensions import db
 from models import SitePage
 
 MAX_CARDS = 24
 CARD_TITLE_LIMIT = 120
 CARD_TEXT_LIMIT = 3000
+CARD_ALT_LIMIT = 180
+
+
+def card_image_fields(stored_cards, sources, descriptions):
+    images = {str(index): card['image_url'] for index, card in enumerate(stored_cards)
+              if card.get('image_url')}
+    return [{'image_source': source, 'image_url': images.get(source, ''),
+             'image_alt': description.strip()}
+            for source, description in zip(sources, descriptions)]
 
 
 def navigation_context():
@@ -21,7 +31,7 @@ def navigation_context():
 
 
 def init_pages(admin_bp, main_bp, admin_required):
-    from cms import audit, image_input, safe_url
+    from cms import audit, image_input, safe_url, upload_image
 
     @main_bp.get('/pages/<slug>')
     def custom_page(slug):
@@ -44,19 +54,29 @@ def init_pages(admin_bp, main_bp, admin_required):
             if page else {})
         if request.method == 'GET':
             values['status'] = 'published' if page and page.published else 'draft'
-        cards = page.cards if page else []
+        stored_cards = page.cards if page else []
+        cards = [{**card, 'image_source': str(index) if card.get('image_url') else ''}
+                 for index, card in enumerate(stored_cards)]
         editing_cards = request.method == 'POST' and 'cards_editor' in request.form
+        editing_images = editing_cards and 'card_images_editor' in request.form
         if editing_cards:
             titles = request.form.getlist('card_title')
             texts = request.form.getlist('card_text')
             cards = [{'title': title.strip(), 'text': text.strip()}
                      for title, text in zip(titles, texts)]
+        if editing_images:
+            images = card_image_fields(stored_cards, request.form.getlist('card_image_source'),
+                                       request.form.getlist('card_image_alt'))
+            files = request.files.getlist('card_image')
+            for card, image_fields in zip(cards, images):
+                card.update(image_fields)
 
         def editor(error='', status=200):
             return render_template('admin/edit_page.html', page=page,
                                    values=values, error=error, cards=cards,
                                    max_cards=MAX_CARDS, card_title_limit=CARD_TITLE_LIMIT,
-                                   card_text_limit=CARD_TEXT_LIMIT), status
+                                   card_text_limit=CARD_TEXT_LIMIT,
+                                   card_alt_limit=CARD_ALT_LIMIT), status
 
         if request.method == 'GET':
             return editor()
@@ -68,6 +88,16 @@ def init_pages(admin_bp, main_bp, admin_required):
             if any(len(card['title']) > CARD_TITLE_LIMIT or len(card['text']) > CARD_TEXT_LIMIT
                    for card in cards):
                 return editor('Um dos cartões ultrapassa o limite indicado. Revê o texto.', 400)
+            if not editing_images and any(card.get('image_url') for card in stored_cards):
+                return editor('Reabre o editor para atualizar os cartões com imagens.', 409)
+            if editing_images:
+                if len(images) != len(cards) or len(files) != len(cards):
+                    return editor('Confirma os campos de imagem dos cartões e volta a escolher os ficheiros.', 400)
+                if any(len(card['image_alt']) > CARD_ALT_LIMIT for card in cards):
+                    return editor('As descrições de imagem podem ter até 180 caracteres.', 400)
+                if any((card.get('image_url') or file.filename) and not card['title']
+                       for card, file in zip(cards, files)):
+                    return editor('Dá um título a cada cartão com imagem.', 400)
             if any(card['text'] and not card['title'] for card in cards):
                 return editor('Dá um título a cada cartão com texto.', 400)
         title = request.form.get('title', '').strip()
@@ -100,10 +130,20 @@ def init_pages(admin_bp, main_bp, admin_required):
         background = image_input('background_image', 'background')
         if mode == 'image' and not background:
             return editor('Carrega uma imagem para o fundo ou escolhe outro tipo de fundo.', 400)
+        if editing_cards:
+            new_cards = [{'title': card['title'], 'text': card['text']} for card in cards]
+            if editing_images:
+                for index, (card, file) in enumerate(zip(cards, files)):
+                    try:
+                        image_url = upload_image(file) or card['image_url']
+                    except HTTPException as error:
+                        return editor(f'Cartão {index + 1}. {error.description} Volta a selecionar as imagens por carregar.', error.code)
+                    if image_url:
+                        new_cards[index].update(image_url=image_url, image_alt=card['image_alt'])
         page = page or SitePage(slug=slug)
         page.title = title
         if editing_cards:
-            page.cards = [card for card in cards if card['title']]
+            page.cards = [card for card in new_cards if card['title']]
         for field, value in fields.items():
             setattr(page, field, value)
         page.image_url, page.background_image, page.link_url = image, background, link

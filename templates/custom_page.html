@@ -23,6 +23,10 @@
       <div class="container eco-grid custom-page__cards">
         {% for card in page.cards %}
           <article class="eco-card">
+            {% if card.image_url %}
+              {% set image_alt = card.get('image_alt', '') %}
+              <img class="custom-page__card-image" src="{{ card.image_url }}" alt="{{ image_alt if preview or not image_alt else translate_public(image_alt) }}" loading="lazy" decoding="async">
+            {% endif %}
             <header class="eco-card__head">
               <span class="eco-card__dot" aria-hidden="true"></span>
               <h2>{{ card.title if preview else translate_public(card.title) }}</h2>

@@ -88,7 +88,7 @@ def public_sources():
     for page in SitePage.query.filter_by(published=True):
         sources.update((page.title, page.body, page.nav_label, page.link_label if page.link_url else ''))
         for card in page.cards:
-            sources.update((card['title'], card['text']))
+            sources.update((card['title'], card['text'], card.get('image_alt', '')))
     for product in Product.query.filter_by(is_active=True):
         sources.update((product.name, product.short_description, product.description))
     for album in GalleryAlbum.query.filter_by(published=True,deleted_at=None):
