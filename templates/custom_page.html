@@ -2,8 +2,21 @@
 {% block title %}{{ translate_public(page.title) }} · HIM Dub Festival{% endblock %}
 {% block content %}
 {% if preview %}<aside class="custom-page-preview" role="status"><strong>Pré-visualização privada · {{ 'Página publicada' if page.published else 'Rascunho' }}</strong><span>Esta vista só está disponível para administradores. Mostra a última versão guardada.</span><a class="btn btn--outline" href="{{ url_for('admin.edit_page',page_id=page.id) }}">← Voltar à edição</a></aside>{% endif %}
-<section class="custom-page"><div class="container custom-page__inner"><h1>{{ translate_public(page.title) if not preview else page.title }}</h1>
-{% if page.image_url %}<img class="custom-page__image" src="{{ page.image_url }}" alt="" decoding="async">{% endif %}
-<div class="custom-page__text">{{ translate_public(page.body) if not preview else page.body }}</div>
-{% if page.link_url %}<a class="btn btn--primary" href="{{ page.link_url }}">{{ translate_public(page.link_label or 'Saber mais') if not preview else (page.link_label or 'Saber mais') }} ↗</a>{% endif %}
-</div></section>{% endblock %}
+<div class="custom-page">
+  <section class="page-hero custom-page__hero">
+    <div class="container">
+      {% if page.in_infos %}<p class="eyebrow">{{ _('Informações') }}</p>{% endif %}
+      <h1>{{ page.title if preview else translate_public(page.title) }}</h1>
+    </div>
+  </section>
+  {% if page.image_url or page.body or page.link_url %}
+    <section class="section custom-page__content">
+      <div class="container custom-page__inner">
+        {% if page.image_url %}<img class="custom-page__image" src="{{ page.image_url }}" alt="" decoding="async">{% endif %}
+        {% if page.body %}<div class="custom-page__text">{{ page.body if preview else translate_public(page.body) }}</div>{% endif %}
+        {% if page.link_url %}<a class="btn btn--primary" href="{{ page.link_url }}">{{ (page.link_label or 'Saber mais') if preview else translate_public(page.link_label or 'Saber mais') }} ↗</a>{% endif %}
+      </div>
+    </section>
+  {% endif %}
+</div>
+{% endblock %}
