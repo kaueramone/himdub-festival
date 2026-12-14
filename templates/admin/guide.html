@@ -1,0 +1,16 @@
+{% extends 'admin/base.html' %}
+{% block content %}
+<div class="page-heading"><div><p class="app-overline">AJUDA SEMPRE À MÃO</p><h1>Guia de utilização</h1><p>Consulta o passo a passo das ferramentas do festival ou guarda o PDF para mais tarde.</p></div></div>
+<section class="app-card">
+  <h2>O guia da Chloé e da equipa</h2>
+  <p>Versão de 14 de dezembro de 2026 · 16 páginas.</p>
+  <p><strong>Criar páginas novas: páginas 6 a 9.</strong> Aprende a escolher os menus, personalizar o fundo, guardar um rascunho, pré-visualizar e publicar.</p>
+  <p>Inclui também acessos da equipa, check-in, vendas, bilheteira, conteúdos, lineup, galeria, newsletter e troca de titular.</p>
+  <div class="app-row-actions guide-actions">
+    <a class="btn btn--primary" href="{{ url_for('admin.user_guide_pdf') }}" target="_blank" rel="noopener">Abrir PDF ↗</a>
+    <a class="btn btn--outline" href="{{ url_for('admin.user_guide_pdf',download=1) }}">Descarregar PDF</a>
+  </div>
+  <p class="app-hint">Se o documento não aparecer abaixo, usa «Abrir PDF». No telemóvel, podes abrir o ficheiro na aplicação de leitura de documentos.</p>
+</section>
+<iframe class="admin-guide-viewer" src="{{ url_for('admin.user_guide_pdf') }}" title="Guia de utilização do HIM Dub Festival em PDF"></iframe>
+{% endblock %}

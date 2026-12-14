@@ -831,3 +831,23 @@ init_audience_admin(admin_bp, admin_required)
 
 from site_pages import init_pages
 init_pages(admin_bp, main_bp, admin_required)
+
+
+@admin_bp.get('/guide')
+@admin_required
+def user_guide():
+    return render_template('admin/guide.html')
+
+
+@admin_bp.get('/guide/pdf')
+@admin_required
+def user_guide_pdf():
+    from pathlib import Path
+    # Outside static/: both viewing and downloading require an administrator.
+    return send_file(
+        Path(current_app.root_path) / 'private_docs' / 'himdub-guia-equipa.pdf',
+        mimetype='application/pdf',
+        download_name='HIM-Dub-Guia-de-utilizacao.pdf',
+        as_attachment=request.args.get('download') == '1',
+        max_age=0,
+    )

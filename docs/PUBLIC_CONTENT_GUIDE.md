@@ -113,3 +113,8 @@ O conteúdo publicado entra na tarefa de tradução existente (EN/FR/ES). Aplica
 Alteração técnica aditiva: nova tabela `site_pages`, criada pelo `db-upgrade` existente, sem alterar encomendas ou conteúdos antigos. Cópia de segurança antes do deploy. Reverter o código mantém a tabela e os dados das páginas; a versão anterior deixa de as apresentar. A edição usa controlo de versão para evitar sobrescritas concorrentes e registo de auditoria. As respostas públicas não são guardadas em cache, para que a despublicação retire imediatamente os acessos nas respostas seguintes.
 
 Os avisos de candidaturas não abertas em Participate passam a «Inscrições em breve», com versões EN/FR/ES revistas. Os destinos e o estado funcional das candidaturas mantêm-se.
+
+
+## Guia no painel
+
+Administração → Guia de utilização (no telemóvel: Mais → Guia de utilização) apresenta o PDF de 16 páginas, atualizado a 14/12/2026, com consulta e descarga. A criação de páginas está nas páginas 6–9. O ficheiro é distribuído em `private_docs/himdub-guia-equipa.pdf`, fora de `static`, e ambas as rotas exigem Administrador. Ao rever o guia, substituir este PDF, atualizar a versão/paginação no ecrã e publicar o código; o ficheiro original editável mantém-se nos documentos de entrega.

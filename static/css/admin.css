@@ -39,3 +39,7 @@
 @media(max-width:1050px){.audience-funnel,.audience-status-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.audience-live{white-space:normal}}@media(max-width:600px){.audience-funnel,.audience-status-grid,.audience-insights>div{grid-template-columns:1fr}.audience-funnel article{padding:0 12px}.audience-funnel strong{font-size:34px}.audience-chart{gap:2px}.audience-day span{font-size:8px}.audience-day:nth-child(5n+1) span{display:none}.audience-day:first-child span,.audience-day:last-child span{display:block}.audience-day:last-child span{right:0}.audience-filters label{min-width:100%}.audience-filters button{width:100%}.audience-metrics strong{font-size:30px}}
 
 .audience-columns{margin:22px 0}.audience-status-grid .app-card{margin:0}
+
+.admin-guide-viewer{display:block;width:100%;height:75vh;min-height:420px;border:1px solid #455157;border-radius:12px;background:#fff}.guide-actions{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0}.guide-actions .btn{white-space:normal}@media(max-width:640px){.admin-guide-viewer{height:65vh;min-height:340px}.guide-actions .btn{width:100%;text-align:center}}
+
+@media(max-width:640px){.guide-shortcut{display:none}}
