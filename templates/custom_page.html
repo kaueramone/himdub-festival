@@ -18,5 +18,20 @@
       </div>
     </section>
   {% endif %}
+  {% if page.cards %}
+    <section class="section custom-page__content">
+      <div class="container eco-grid custom-page__cards">
+        {% for card in page.cards %}
+          <article class="eco-card">
+            <header class="eco-card__head">
+              <span class="eco-card__dot" aria-hidden="true"></span>
+              <h2>{{ card.title if preview else translate_public(card.title) }}</h2>
+            </header>
+            {% if card.text %}<p>{{ card.text if preview else translate_public(card.text) }}</p>{% endif %}
+          </article>
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
 </div>
 {% endblock %}

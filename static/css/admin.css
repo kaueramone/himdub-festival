@@ -43,3 +43,11 @@
 .admin-guide-viewer{display:block;width:100%;height:75vh;min-height:420px;border:1px solid #455157;border-radius:12px;background:#fff}.guide-actions{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0}.guide-actions .btn{white-space:normal}@media(max-width:640px){.admin-guide-viewer{height:65vh;min-height:340px}.guide-actions .btn{width:100%;text-align:center}}
 
 @media(max-width:640px){.guide-shortcut{display:none}}
+
+.page-editor-cards { display: grid; gap: 12px; min-width: 0; }
+.page-editor-cards h3, .page-editor-cards p { margin: 0; }
+.page-editor-cards > .btn { justify-self: start; }
+.page-editor-cards [role="status"]:empty { display: none; }
+.page-editor-card { display: grid; gap: 12px; min-width: 0; margin: 0; padding: 14px; border: 1px solid #8eaa9870; border-radius: 12px; }
+.page-editor-card legend { padding: 0 6px; font-weight: 700; }
+.page-editor-card button:disabled, .page-editor-cards > button:disabled { opacity: .5; cursor: default; }

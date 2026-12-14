@@ -7,6 +7,10 @@ from sqlalchemy.orm.exc import StaleDataError
 from extensions import db
 from models import SitePage
 
+MAX_CARDS = 24
+CARD_TITLE_LIMIT = 120
+CARD_TEXT_LIMIT = 3000
+
 
 def navigation_context():
     if request.blueprint not in ('main', 'shop', 'customer', 'gallery_public') and request.endpoint != 'admin.page_preview':
@@ -40,15 +44,32 @@ def init_pages(admin_bp, main_bp, admin_required):
             if page else {})
         if request.method == 'GET':
             values['status'] = 'published' if page and page.published else 'draft'
+        cards = page.cards if page else []
+        editing_cards = request.method == 'POST' and 'cards_editor' in request.form
+        if editing_cards:
+            titles = request.form.getlist('card_title')
+            texts = request.form.getlist('card_text')
+            cards = [{'title': title.strip(), 'text': text.strip()}
+                     for title, text in zip(titles, texts)]
 
         def editor(error='', status=200):
             return render_template('admin/edit_page.html', page=page,
-                                   values=values, error=error), status
+                                   values=values, error=error, cards=cards,
+                                   max_cards=MAX_CARDS, card_title_limit=CARD_TITLE_LIMIT,
+                                   card_text_limit=CARD_TEXT_LIMIT), status
 
         if request.method == 'GET':
             return editor()
         if page and request.form.get('version', type=int) != page.version:
             return editor('Esta página foi alterada noutro separador. Reabre-a antes de guardar. Os teus textos continuam neste formulário.', 409)
+        if editing_cards:
+            if len(titles) != len(texts) or len(cards) > MAX_CARDS:
+                return editor(f'Confirma os campos dos cartões. Podes adicionar até {MAX_CARDS}.', 400)
+            if any(len(card['title']) > CARD_TITLE_LIMIT or len(card['text']) > CARD_TEXT_LIMIT
+                   for card in cards):
+                return editor('Um dos cartões ultrapassa o limite indicado. Revê o texto.', 400)
+            if any(card['text'] and not card['title'] for card in cards):
+                return editor('Dá um título a cada cartão com texto.', 400)
         title = request.form.get('title', '').strip()
         if not title or len(title) > 180:
             return editor('Indica um título com até 180 caracteres.', 400)
@@ -81,6 +102,8 @@ def init_pages(admin_bp, main_bp, admin_required):
             return editor('Carrega uma imagem para o fundo ou escolhe outro tipo de fundo.', 400)
         page = page or SitePage(slug=slug)
         page.title = title
+        if editing_cards:
+            page.cards = [card for card in cards if card['title']]
         for field, value in fields.items():
             setattr(page, field, value)
         page.image_url, page.background_image, page.link_url = image, background, link

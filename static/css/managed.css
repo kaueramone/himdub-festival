@@ -101,5 +101,11 @@ body:not(.immersive-page) main>.section:first-child,body:not(.immersive-page) ma
 .main-nav{flex-wrap:wrap}.page-editor>.app-card{min-width:0}.page-editor .app-row-actions{flex-wrap:wrap}@media(max-width:979px){.custom-page__text{font-size:17px}.custom-page-preview{padding-top:120px}.custom-page-preview + .custom-page .custom-page__hero{padding-top:32px}}
 
 .custom-page-bg .custom-page__inner { background: #121b1ee6; padding: clamp(20px, 4vw, 32px); border-radius: 16px; }
+.custom-page__cards .eco-card { min-width: 0; overflow-wrap: anywhere; }
+.custom-page__cards .eco-card__dot { background: #ecb06e; }
+.custom-page__cards .eco-card:nth-child(3n+2) .eco-card__dot { background: #8eaa98; }
+.custom-page__cards .eco-card:nth-child(3n+3) .eco-card__dot { background: #d9c498; }
+.custom-page__cards .eco-card h2 { margin: 0; font-size: 1.15rem; color: var(--ink); }
+.custom-page__cards .eco-card p { white-space: pre-line; font-size: 1rem; line-height: 1.65; }
 
 .page-editor>.app-card{display:grid;gap:16px}.page-editor>.app-card>h2,.page-editor>.app-card>p{margin:0}.page-editor>.app-card .app-row-actions{display:flex;gap:12px}

@@ -1,4 +1,16 @@
 {% extends 'admin/base.html' %}
+{% macro card_fields(card) %}
+<fieldset class="page-editor-card" data-page-card>
+  <legend>Cartão <span data-card-number></span></legend>
+  <label>Título do cartão<input name="card_title" maxlength="{{ card_title_limit }}" value="{{ card.title }}"></label>
+  <label>Texto do cartão<textarea name="card_text" rows="4" maxlength="{{ card_text_limit }}">{{ card.text }}</textarea></label>
+  <div class="app-row-actions">
+    <button class="btn btn--outline" type="button" data-card-action="up">Subir</button>
+    <button class="btn btn--outline" type="button" data-card-action="down">Descer</button>
+    <button class="btn btn--outline" type="button" data-card-action="remove">Remover</button>
+  </div>
+</fieldset>
+{% endmacro %}
 {% block content %}
 <div class="page-heading"><div><p class="app-overline">UMA PÁGINA, TODAS AS OPÇÕES</p><h1>{{ 'Editar página' if page else 'Criar página' }}</h1><p>Escreve o conteúdo, escolhe o fundo e decide onde aparece.</p></div><a class="btn btn--outline" href="{{ url_for('admin.pages') }}">← Páginas</a></div>
 {% if error %}<div class="app-notice" role="alert">{{ error }}</div>{% endif %}
@@ -7,7 +19,18 @@
 <section class="app-card"><h2>1. O conteúdo</h2>
 <label>Título da página<input name="title" maxlength="180" value="{{ values.get('title','') }}" required placeholder="Por exemplo: Como chegar"></label>
 <label>Endereço: /pages/<input name="slug" maxlength="80" pattern="[a-z0-9]+(-[a-z0-9]+)*" value="{{ values.get('slug','') }}" {% if page %}readonly{% endif %} placeholder="como-chegar"></label><p class="app-hint">{% if page %}O endereço mantém-se para não quebrar ligações já partilhadas.{% else %}Podes deixar em branco: criamos o endereço a partir do título. Usa minúsculas, sem acentos e com hífen entre palavras.{% endif %}</p>
-<label>Texto<textarea name="body" rows="12" maxlength="20000" placeholder="Explica o que os visitantes precisam de saber. Separa os parágrafos com uma linha em branco.">{{ values.get('body','') }}</textarea></label>
+<label>Introdução (opcional)<textarea name="body" rows="6" maxlength="20000" placeholder="Escreve um texto curto para apresentar a página.">{{ values.get('body','') }}</textarea></label>
+<div class="page-editor-cards" data-page-cards data-max-cards="{{ max_cards }}">
+  <h3>Cartões de conteúdo</h3>
+  <p class="app-hint">Cria um cartão para cada tema. Se já escreveste o texto na introdução, podes mover os parágrafos para os cartões.</p>
+  <input type="hidden" name="cards_editor" value="1">
+  <div class="page-editor-cards" data-card-list>
+    {% for card in cards %}{{ card_fields(card) }}{% endfor %}
+  </div>
+  <template data-card-template>{{ card_fields({'title': '', 'text': ''}) }}</template>
+  <button class="btn btn--outline" type="button" data-add-card disabled>+ Adicionar cartão</button>
+  <span class="app-hint" data-card-status role="status"></span>
+</div>
 <label>Fotografia da página (opcional)<input type="file" name="image" accept="image/jpeg,image/png,image/webp"></label><input type="hidden" name="image_url" value="{{ values.get('image_url','') }}">{% if values.get('image_url') %}<img class="admin-preview" src="{{ values.get('image_url') }}" alt="Fotografia atual">{% endif %}
 <label>Ligação do botão (opcional)<input name="link_url" maxlength="500" value="{{ values.get('link_url','') }}" placeholder="https://… ou /tickets"></label><label>Texto do botão<input name="link_label" maxlength="80" value="{{ values.get('link_label','Saber mais') }}"></label><p class="app-hint">JPEG, PNG ou WebP, até 10 MB por imagem e 16 MB no formulário completo. Não é preciso escrever HTML. Os textos publicados entram na tradução automática EN, FR e ES; os rascunhos ficam privados.</p></section>
 <section class="app-card"><h2>2. Onde aparece?</h2><p>Escolhe um ou vários locais. As ligações só aparecem quando a página estiver publicada.</p>
@@ -22,3 +45,6 @@
 <section class="app-card"><h2>4. Guardar e publicar</h2><label>Estado<select name="status"><option value="draft" {% if values.get('status')!='published' %}selected{% endif %}>Rascunho — só a equipa pode pré-visualizar</option><option value="published" {% if values.get('status')=='published' %}selected{% endif %}>Publicada — acessível aos visitantes</option></select></label><p class="app-hint">Os dois botões guardam o estado escolhido acima. Para experimentar sem publicar, mantém «Rascunho».</p>
 <div class="app-row-actions"><button class="btn btn--primary" name="action" value="save">Guardar página</button><button class="btn btn--outline" name="action" value="preview">Guardar e pré-visualizar</button></div>{% if page and page.published %}<a href="{{ url_for('main.custom_page',slug=page.slug) }}" target="_blank" rel="noopener">Ver página publicada ↗</a>{% endif %}</section>
 </form>{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/page_editor.js', v=asset_version) }}" defer></script>
+{% endblock %}

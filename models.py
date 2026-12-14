@@ -296,6 +296,7 @@ class SitePage(db.Model):
     slug = db.Column(db.String(80), unique=True, nullable=False)
     title = db.Column(db.String(180), nullable=False)
     body = db.Column(db.Text, default="", nullable=False)
+    cards = db.Column(db.JSON, default=list, server_default="[]", nullable=False)
     image_url = db.Column(db.String(500), default="", nullable=False)
     link_url = db.Column(db.String(500), default="", nullable=False)
     link_label = db.Column(db.String(80), default="Saber mais", nullable=False)

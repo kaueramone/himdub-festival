@@ -55,6 +55,41 @@ class SitePagesTests(unittest.TestCase):
         db.session.commit()
         self.assertNotIn('Private unpublished body',public_sources())
 
+    def test_existing_page_cards_preview_publish_and_save_in_order(self):
+        from auto_translation import public_sources
+
+        self.login()
+        self.post('/admin/pages/new', self.fields())
+        page = SitePage.query.one()
+        path = f'/admin/pages/{page.id}/edit'
+        fields = {**self.fields(), 'version': page.version, 'cards_editor': '1',
+                  'card_title': ['Comboios', 'Estacionamento'],
+                  'card_text': ['Estação mais próxima.', 'Parque junto à entrada.']}
+        response = self.post(path, {**fields, 'action': 'preview'})
+        self.assertEqual(response.status_code, 302)
+        preview = self.client.get(response.location).get_data(as_text=True)
+        self.assertEqual(preview.count('<article class="eco-card">'), 2)
+        self.assertLess(preview.index('Chega de comboio.'), preview.index('Comboios'))
+        self.assertLess(preview.index('Comboios'), preview.index('Estacionamento'))
+        self.assertNotIn('Estação mais próxima.', public_sources())
+        self.assertEqual(self.post(path, fields).status_code, 409)
+
+        db.session.refresh(page)
+        published = {**fields, 'version': page.version, 'status': 'published',
+                     'card_title': ['Estacionamento', 'Comboios'],
+                     'card_text': ['Parque junto à entrada.', 'Estação mais próxima.']}
+        self.assertEqual(self.post(path, published).status_code, 302)
+        public = self.client.get('/pages/como-chegar').get_data(as_text=True)
+        self.assertLess(public.index('Estacionamento'), public.index('Comboios'))
+        self.assertIn('Estação mais próxima.', public_sources())
+
+        db.session.refresh(page)
+        self.assertEqual(self.post(path, {**self.fields(), 'version': page.version,
+                         'cards_editor': '1', 'status': 'published'}).status_code, 302)
+        public = self.client.get('/pages/como-chegar').get_data(as_text=True)
+        self.assertNotIn('<article class="eco-card">', public)
+        self.assertIn('Chega de comboio.', public)
+
     def test_existing_paths_are_not_replaced_and_duplicate_slug_keeps_form(self):
         self.login()
         self.post('/admin/pages/new',self.fields())

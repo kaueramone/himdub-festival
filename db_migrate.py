@@ -27,6 +27,7 @@ def run(app):
         inspector = inspect(db.engine)
         with db.engine.connect() as conn:
             _ensure_column(conn, inspector, "gallery_albums", "event_date", "VARCHAR(80) DEFAULT ''")
+            _ensure_column(conn, inspector, "site_pages", "cards", "JSON NOT NULL DEFAULT '[]'")
             _ensure_column(conn, inspector, "customer_accounts", "preferred_language", "VARCHAR(5)")
             _ensure_column(conn, inspector, "customer_access_tokens", "preferred_language", "VARCHAR(5)")
             _ensure_column(conn, inspector, "email_deliveries", "language_code", "VARCHAR(5)")
