@@ -69,6 +69,33 @@ class AutomaticTranslationTests(unittest.TestCase):
                 refresh_translations(self.app)
         self.assertIs(self.app.extensions['public_translations']['values'], previous)
 
+    def test_published_legal_text_uses_line_translations_and_preserves_breaks(self):
+        from auto_translation import load_translations
+
+        title = 'Política de teste'
+        first = 'Contacta tickets@himdubfestival.com.'
+        second = 'Conservamos os registos durante 30 dias.'
+        original = first + '\r\r\n\r\r\n' + second
+        db.session.add(NativeContent(key='privacy:0', page_key='privacy', payload=json.dumps({
+            'kind': 'legal', 'title': title, 'text': original, 'published': True, 'sort_order': 0,
+        })))
+        db.session.commit()
+        sources = self.client.get('/i18n/sources.json').json['sources']
+        self.assertIn(first, sources)
+        self.assertIn(second, sources)
+        self.assertNotIn(original, sources)
+
+        state = self.app.extensions['public_translations']
+        with patch.dict(state, {'legal': {cache_key(second, 'es'): 'Guardamos los registros durante 30 días.'}}):
+            load_translations(self.app, {'version': 1, 'glossary': glossary_version(), 'entries': [
+                {'source': title, 'translations': {'es': 'Política de prueba'}},
+                {'source': first, 'translations': {'es': 'Escribe a tickets@himdubfestival.com.'}},
+                {'source': second, 'translations': {'es': 'Traducción automática de 30 días.'}},
+            ]})
+            page = self.client.get('/es/infos/privacy')
+            self.assertIn('Política de prueba', page.text)
+            self.assertIn('Escribe a tickets@himdubfestival.com.\n\nGuardamos los registros durante 30 días.', page.text)
+
     def test_names_markup_and_placeholders_never_enter_engine(self):
         source = 'Conhece The Experience e Tickets: <a href="%(url)s">HIM Dub</a>. Custa 10,50 €.'
         parts = segments(source)

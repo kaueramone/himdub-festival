@@ -6,7 +6,7 @@ import secrets
 from flask import abort, flash, redirect, render_template, request, url_for
 from auto_translation import translate_public
 from content_catalog import DEFAULT_CONTENT
-from legal_content import LEGAL_DEFAULT_CONTENT
+from legal_content import LEGAL_DEFAULT_CONTENT, legal_text_lines
 from extensions import db
 from models import NativeContent
 
@@ -46,6 +46,10 @@ def page_items(page, *, admin=False):
                     item[field] = public_contact_text(item[field])
             if language != "pt":
                 for field in ("title", "text", "link_label"):
+                    if field == "text" and page in LEGAL_DEFAULT_CONTENT:
+                        item[field] = "\n".join(translate_public(line, language)
+                                                for line in legal_text_lines(item.get(field)))
+                        continue
                     item[field] = translate_public(item.get(field, ''), language)
             if item.get("link_url", "").startswith("/") and language != "pt":
                 item["link_url"] = "/" + language + item["link_url"]

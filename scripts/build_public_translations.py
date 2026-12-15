@@ -65,7 +65,8 @@ def prepare():
         if error.code != 404:
             raise
         previous = {}
-    changed = previous.get('fingerprint') != fingerprint(sources)
+    changed = (previous.get('fingerprint') != fingerprint(sources) or
+               os.environ.get('GITHUB_EVENT_NAME') == 'workflow_dispatch' and previous.get('rejected', 0))
     WORK.mkdir(exist_ok=True)
     (WORK / 'sources.json').write_text(json.dumps(document, ensure_ascii=False), encoding='utf-8')
     (WORK / 'previous.json').write_text(json.dumps(previous, ensure_ascii=False), encoding='utf-8')
@@ -110,6 +111,10 @@ def build():
     previous = json.loads((WORK / 'previous.json').read_text(encoding='utf-8'))
     reusable = {entry['source']: entry['translations'] for entry in previous.get('entries', [])
                 if previous.get('glossary') == glossary_version()}
+    legal = json.loads((ROOT / 'translations/legal.json').read_text(encoding='utf-8'))
+    if legal.get('glossary') == glossary_version():
+        for entry in legal['entries']:
+            reusable.setdefault(entry['source'], {}).update(entry['translations'])
     subprocess.run(['docker', 'run', '-d', '--name', 'himdub-translation-build',
                     '--publish', '127.0.0.1:5000:5000', '--memory', '6g', '--cpus', '2',
                     '--env', 'LT_LOAD_ONLY=pt,en,fr,es', '--env', 'LT_THREADS=1',
@@ -130,17 +135,25 @@ def build():
         if not ready:
             raise RuntimeError('Translation engine did not become ready with all four languages')
         entries = []
+        rejected = 0
         for index, source in enumerate(sources):
             translations = {}
             for language in TARGETS:
                 text = reusable.get(source, {}).get(language)
-                translations[language] = (validate_translation(source, text) if text
-                                          else translate_source(source, language))
-            entries.append({'source': source, 'translations': translations})
+                try:
+                    translations[language] = (validate_translation(source, text) if text
+                                              else translate_source(source, language))
+                except ValueError:
+                    rejected += 1
+                    source_id = hashlib.sha256(source.encode()).hexdigest()[:12]
+                    print(f'Skipped unverified translation {source_id} ({language})', flush=True)
+            if translations:
+                entries.append({'source': source, 'translations': translations})
             if index % 25 == 0:
                 print(f'Translated {index + 1}/{len(sources)} public strings', flush=True)
         output = {'version': 1, 'glossary': glossary_version(),
-                  'fingerprint': fingerprint(sources), 'entries': entries}
+                  'fingerprint': fingerprint(sources), 'entries': entries, 'rejected': rejected}
+        print(f'{len(entries)} accepted entries, {rejected} translations skipped.', flush=True)
         (WORK / 'translations.json').write_text(json.dumps(output, ensure_ascii=False), encoding='utf-8')
     finally:
         subprocess.run(['docker', 'rm', '-f', 'himdub-translation-build'], check=False,

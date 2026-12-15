@@ -3,12 +3,20 @@
 Sources: festival FAQ; GDPR arts. 5, 6, 12–22, 28, 44–49; CNPD guidance;
 Decree-Law 24/2014; actual website and supplier inventory.
 """
+import re
+
 LEGAL_PAGES = {
     'rules': ('Regras e normas de funcionamento', '/infos/rules'),
     'privacy': ('Política de privacidade', '/infos/privacy'),
     'terms': ('Termos e condições', '/infos/terms'),
     'cookies': ('Política de cookies', '/infos/cookies'),
 }
+
+
+def legal_text_lines(text):
+    """Split at editorial line breaks, including breaks pasted from Word."""
+    return re.split(r'\r+\n|\r|\n', text or '')
+
 
 DRAFTS = {
     'rules': [

@@ -70,6 +70,9 @@ def public_sources():
     from models import NativeContent, PageBlock, Product, GalleryAlbum, SitePage
     from content_catalog import DEFAULT_CONTENT
     from ambassadors import AMBASSADORS_SLUG, translation_sources as ambassador_sources
+    from legal_content import LEGAL_DEFAULT_CONTENT, LEGAL_PAGES, legal_text_lines
+    from native_content import page_items
+    from support_contact import public_contact_text
     path = Path(current_app.root_path) / 'translations/en/LC_MESSAGES/messages.po'
     with path.open('rb') as stream:
         catalogue = read_po(stream)
@@ -80,11 +83,16 @@ def public_sources():
                     'Fotografia ampliada', 'Fechar fotografia', 'Fotografia anterior',
                     'Fotografia seguinte'))
     originals = {item['key']: dict(item) for items in DEFAULT_CONTENT.values() for item in items}
-    for row in NativeContent.query.all():
+    for row in NativeContent.query.filter(NativeContent.page_key.notin_(LEGAL_PAGES)).all():
         originals.setdefault(row.key, {}).update(json.loads(row.payload))
     for item in originals.values():
         if item.get('published', True):
             sources.update(item.get(field, '') for field in ('title', 'text', 'link_label'))
+    for page in LEGAL_DEFAULT_CONTENT:
+        for item in page_items(page, admin=True):
+            if item.get('published'):
+                sources.add(public_contact_text(item.get('title')))
+                sources.update(legal_text_lines(public_contact_text(item.get('text'))))
     for block in PageBlock.query.filter_by(published=True):
         sources.update((block.title, block.text, block.link_label))
     for page in SitePage.query.filter_by(published=True).filter(SitePage.slug != AMBASSADORS_SLUG):
@@ -111,8 +119,7 @@ def public_sources():
     return sorted(text for text in sources if text and not is_fixed(text))
 
 
-def load_translations(app, document, *, origin='automatic'):
-    """Validate every entry before replacing the current immutable snapshot."""
+def translation_values(document):
     if document.get('version') != 1 or document.get('glossary') != glossary_version():
         raise ValueError('Translation glossary mismatch')
     values = {}
@@ -125,8 +132,15 @@ def load_translations(app, document, *, origin='automatic'):
                 raise ValueError('Invalid translation language')
             validate_translation(source, text)
             values[cache_key(source, language)] = text
-    app.extensions['public_translations']['values'] = values
-    app.extensions['public_translations']['origin'] = origin
+    return values
+
+
+def load_translations(app, document, *, origin='automatic'):
+    """Keep the bundled legal translations ahead of generated suggestions."""
+    state = app.extensions['public_translations']
+    values = translation_values(document)
+    state['values'] = {**values, **state.get('legal', {})}
+    state['origin'] = origin
     return len(values)
 
 
@@ -145,8 +159,11 @@ def refresh_translations(app):
 
 
 def init_translations(app):
-    app.extensions['public_translations'] = {'values': {}}
-    bundled = Path(app.root_path) / 'translations/generated.json'
+    translation_dir = Path(app.root_path) / 'translations'
+    legal = translation_dir / 'legal.json'
+    legal_values = translation_values(json.loads(legal.read_text(encoding='utf-8'))) if legal.is_file() else {}
+    app.extensions['public_translations'] = {'values': legal_values, 'legal': legal_values}
+    bundled = translation_dir / 'generated.json'
     if bundled.is_file():
         load_translations(app, json.loads(bundled.read_text(encoding='utf-8')), origin='bundled')
     app.jinja_env.install_gettext_callables(gettext, babel_ngettext, newstyle=True)
