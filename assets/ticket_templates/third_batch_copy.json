@@ -1,0 +1,142 @@
+{
+  "pt": {
+    "welcome": "Bem-vindo à família HIM DUB",
+    "paragraphs": [
+      "Obrigado por confiares em nós desde o primeiro momento.",
+      "O teu Passe Integral dá-te acesso a todo o festival, de 23 a 29 de agosto de 2027, na Praia Fluvial de Rapoula do Côa.",
+      "O dia 23 é o nosso dia de boas-vindas. As portas abrem às 12h00, para poderes chegar e entrar no ritmo do festival antes de a música tomar conta do espaço.",
+      "Guarda bem este passe até ao dia da entrada. É a tua chave para o festival. À entrada, poderá ser pedido um documento de identificação válido.",
+      "Nos próximos meses, vamos partilhar mais detalhes contigo sobre o recinto, os acessos e tudo o que precisas de saber antes de chegares.",
+      "Vemo-nos junto ao rio.",
+      "HIM DUB Festival 2027 · 23 a 29 de agosto · Boas-vindas a 23 de agosto, portas às 12h00 · Praia Fluvial de Rapoula do Côa."
+    ],
+    "note": [
+      "Para que servem estes símbolos na arte dos bilhetes?",
+      "Os símbolos Adinkra representam conceitos, provérbios e saberes partilhados. Têm origem no povo Akan, no Gana, e remontam ao século XVIII. Eram estampados em tecidos usados pela realeza.",
+      "Ananse Ntontan significa «teia de aranha» e representa a sabedoria, a criatividade, a astúcia e a complexidade da vida."
+    ],
+    "caravan": [
+      "O teu Passe de Caravana ajuda-nos a disponibilizar casas de banho, duches e sombra, a gerir o risco de incêndio e a utilizar terrenos devidamente autorizados.",
+      "Tens um lugar reservado no parque de caravanas, de 22 a 29 de agosto de 2027, na Praia Fluvial de Rapoula do Côa. O dia de boas-vindas é a 22 de agosto, a partir das 12h00, para poderes instalar-te e entrar no ritmo do festival.",
+      "O Passe de Caravana cobre o estacionamento. O acesso ao festival está incluído no Passe Integral que acompanha este bilhete.",
+      "Guarda este passe até à entrada. É a chave para o teu lugar. Nos próximos meses, partilharemos o mapa da zona de caravanas, os acessos e o que precisas de saber antes de chegares.",
+      "Vemo-nos junto ao rio.",
+      "HIM DUB Festival 2027 · 22 a 29 de agosto · Boas-vindas a 22 de agosto, portas às 12h00 · Praia Fluvial de Rapoula do Côa."
+    ],
+    "title": "Passe Integral",
+    "tier": "3.º lote",
+    "caravan_title": "Passe de Caravana",
+    "caravan_subtitle": "Parque de caravanas",
+    "dates": "23–29 agosto 2027",
+    "caravan_dates": "22–29 agosto 2027",
+    "bundle": "Passe Integral + Caravana",
+    "category": "TIPO DE BILHETE",
+    "holder": "TITULAR",
+    "code": "CÓDIGO"
+  },
+  "en": {
+    "welcome": "Welcome to the HIM DUB family",
+    "paragraphs": [
+      "Thank you for trusting us from the very first start.",
+      "Your full pass gives you festival entry for the full duration of the festival, from August 23 to 29, 2027, at Praia Fluvial de Rapoula do Côa.",
+      "The 23rd is our Welcome Day, doors open at 12:00, so you can arrive and ease into festival time before the music takes over.",
+      "Keep this pass safe until entry day, it’s your key to the festival. Valid ID may be requested at the entrance.",
+      "Over the coming months we’ll share more details with you: site layout, access info and everything you need to know before you arrive.",
+      "See you by the river.",
+      "HIM DUB Festival 2027 · August 23–29 · Welcome Day: August 23, doors at 12:00 · Praia Fluvial de Rapoula do Côa."
+    ],
+    "caravan": [
+      "Your Caravan Pass helps us provide the support your stay needs, toilets, showers and shade, but more importantly, it helps us keep everything secure: managing fire risk, and making sure we only use land that is properly authorised for us to be on.",
+      "Your Caravan Pass gives you a reserved caravan parking spot for the full duration of the festival, from August 22 to 29, 2027, at Praia Fluvial de Rapoula do Côa. The 22nd is our Welcome Day, doors open at 12:00, so you can arrive, settle your caravan in, and ease into festival time before the music takes over.",
+      "The Caravan Pass covers parking only. Your festival entry is covered by the Full Pass included with this ticket.",
+      "Keep this pass safe until entry day, it’s your key to your spot. Over the coming months we’ll share more details with you: caravan area layout, access info and everything you need to know before you arrive.",
+      "See you by the river.",
+      "HIM DUB Festival 2027 · August 22–29 · Welcome Day: August 22, doors at 12:00 · Praia Fluvial de Rapoula do Côa."
+    ],
+    "note": [
+      "What are these strange symbols used for in the ticket visuals?",
+      "Adinkra symbols are powerful visual icons that represent concepts, proverbs, and shared wisdom. Originating from the Akan people of Ghana as early as the 1700s, they were once printed on cloth worn by royalty.",
+      "Ananse Ntontan means “the spider’s web” and stands for wisdom, creativity, craftiness, and the tangled complexity of life."
+    ],
+    "title": "Full Pass",
+    "tier": "3rd batch",
+    "caravan_title": "Caravan Pass",
+    "caravan_subtitle": "Caravan park access",
+    "dates": "23–29 August 2027",
+    "caravan_dates": "22–29 August 2027",
+    "bundle": "Full Pass + Caravan",
+    "category": "TICKET TYPE",
+    "holder": "TICKET HOLDER",
+    "code": "CODE"
+  },
+  "fr": {
+    "welcome": "Bienvenue dans la famille HIM DUB",
+    "paragraphs": [
+      "Merci de nous faire confiance depuis le tout début.",
+      "Ton pass intégral donne accès à tout le festival, du 23 au 29 août 2027, à la Praia Fluvial de Rapoula do Côa.",
+      "Le 23 août, c’est notre journée d’accueil. Les portes ouvrent à 12 h, pour te laisser le temps d’arriver et de prendre le rythme du festival avant que la musique prenne le relais.",
+      "Garde bien ton pass jusqu’au jour de l’entrée. C’est ta clé pour le festival. Une pièce d’identité valide pourra être demandée à l’entrée.",
+      "Dans les prochains mois, nous te donnerons plus de détails sur le site, les accès et tout ce qu’il faut savoir avant ton arrivée.",
+      "On se retrouve au bord de la rivière.",
+      "HIM DUB Festival 2027 · Du 23 au 29 août · Accueil le 23 août, ouverture à 12 h · Praia Fluvial de Rapoula do Côa."
+    ],
+    "note": [
+      "À quoi servent ces symboles sur les billets ?",
+      "Les symboles adinkra représentent des concepts, des proverbes et des savoirs partagés. Ils sont issus du peuple akan du Ghana et remontent au XVIIIe siècle. Ils étaient imprimés sur des tissus portés par la royauté.",
+      "Ananse Ntontan signifie « toile d’araignée » et représente la sagesse, la créativité, la ruse et la complexité de la vie."
+    ],
+    "caravan": [
+      "Ton pass caravane nous aide à prévoir des toilettes, des douches et de l’ombre, à gérer le risque d’incendie et à utiliser des terrains dûment autorisés.",
+      "Il te réserve une place au parc de caravanes du 22 au 29 août 2027, à la Praia Fluvial de Rapoula do Côa. Notre journée d’accueil commence le 22 août à 12 h, pour te laisser le temps de t’installer et de prendre le rythme du festival.",
+      "Le pass caravane couvre le stationnement. Le pass intégral qui accompagne ce billet donne accès au festival.",
+      "Garde bien ce pass jusqu’à ton arrivée. C’est la clé de ton emplacement. Dans les prochains mois, nous te communiquerons le plan de la zone caravane, les accès et tout ce qu’il faut savoir avant ton arrivée.",
+      "On se retrouve au bord de la rivière.",
+      "HIM DUB Festival 2027 · Du 22 au 29 août · Accueil le 22 août, ouverture à 12 h · Praia Fluvial de Rapoula do Côa."
+    ],
+    "title": "Pass intégral",
+    "tier": "3e lot",
+    "caravan_title": "Pass caravane",
+    "caravan_subtitle": "Accès au parc de caravanes",
+    "dates": "23–29 août 2027",
+    "caravan_dates": "22–29 août 2027",
+    "bundle": "Pass intégral + Caravane",
+    "category": "TYPE DE BILLET",
+    "holder": "TITULAIRE",
+    "code": "CODE"
+  },
+  "es": {
+    "welcome": "Te damos la bienvenida a la familia HIM DUB",
+    "paragraphs": [
+      "Gracias por confiar en nosotros desde el principio.",
+      "Tu pase completo te da acceso a todo el festival, del 23 al 29 de agosto de 2027, en la Praia Fluvial de Rapoula do Côa.",
+      "El día 23 es nuestra jornada de bienvenida. Las puertas abren a las 12:00 para que puedas llegar y entrar en el ritmo del festival antes de que la música tome el relevo.",
+      "Guarda bien tu pase hasta el día de entrada. Es tu llave para el festival. En la entrada pueden pedirte un documento de identidad válido.",
+      "En los próximos meses compartiremos contigo más detalles sobre el recinto, los accesos y todo lo que necesitas saber antes de llegar.",
+      "Nos vemos junto al río.",
+      "HIM DUB Festival 2027 · Del 23 al 29 de agosto · Bienvenida el 23, apertura a las 12:00 · Praia Fluvial de Rapoula do Côa."
+    ],
+    "note": [
+      "¿Para qué sirven estos símbolos en el diseño de las entradas?",
+      "Los símbolos adinkra representan conceptos, proverbios y saberes compartidos. Son originarios del pueblo akan de Ghana y se remontan al siglo XVIII. Antes se estampaban en telas que vestía la realeza.",
+      "Ananse Ntontan significa «tela de araña» y representa la sabiduría, la creatividad, el ingenio y la complejidad de la vida."
+    ],
+    "caravan": [
+      "Tu pase de caravana nos ayuda a ofrecer aseos, duchas y sombra, gestionar el riesgo de incendios y utilizar terrenos debidamente autorizados.",
+      "Tienes una plaza reservada en el aparcamiento de caravanas del 22 al 29 de agosto de 2027, en la Praia Fluvial de Rapoula do Côa. La bienvenida empieza el día 22 a las 12:00, para que puedas instalarte y entrar en el ritmo del festival.",
+      "El pase de caravana cubre el aparcamiento. El pase completo que acompaña esta entrada da acceso al festival.",
+      "Guarda bien tu pase hasta la llegada. Es la llave de tu plaza. En los próximos meses compartiremos el plano de la zona de caravanas, los accesos y todo lo que necesitas saber antes de llegar.",
+      "Nos vemos junto al río.",
+      "HIM DUB Festival 2027 · Del 22 al 29 de agosto · Bienvenida el 22, apertura a las 12:00 · Praia Fluvial de Rapoula do Côa."
+    ],
+    "title": "Pase completo",
+    "tier": "3.er lote",
+    "caravan_title": "Pase de caravana",
+    "caravan_subtitle": "Acceso al parque de caravanas",
+    "dates": "23–29 agosto 2027",
+    "caravan_dates": "22–29 agosto 2027",
+    "bundle": "Pase completo + Caravana",
+    "category": "TIPO DE ENTRADA",
+    "holder": "TITULAR",
+    "code": "CÓDIGO"
+  }
+}

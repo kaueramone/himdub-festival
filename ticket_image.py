@@ -83,19 +83,11 @@ _TEMPLATES = {
 # própria; um bilhete de um lote sem entrada aqui usa o template "normal"
 # de _TEMPLATES acima (mesma caixa/posição do QR, só muda o preço).
 #
-# O 3º lote (Ananse Ntontan, 220€) e o 4º lote (Djwennimmen, 280€) ainda
-# não têm arte própria -- por decisão do João, usam por agora a mesma arte
-# do 2º lote (Duage) como placeholder. Assim que ele mandar os templates
-# definitivos, basta acrescentar aqui as entradas
-# ("bilhete-geral", 3) / ("bilhete-geral", 4) (e o mesmo para
-# "full-pass-caravan") a apontar para os ficheiros novos.
+# O terceiro lote tem emissão A4 localizada em ticket_third_batch.py.
+# O quarto lote continua a usar a arte do segundo.
 _TEMPLATES_BY_TIER = {
     ("bilhete-geral", 2): {
         "file": os.path.join(ASSETS_DIR, "full_pass_2nd.jpg"),
-        "box": (970, 95, 1266, 400),
-    },
-    ("bilhete-geral", 3): {
-        "file": os.path.join(ASSETS_DIR, "full_pass_2nd.jpg"),  # placeholder -- ainda é a arte Duage
         "box": (970, 95, 1266, 400),
     },
     ("bilhete-geral", 4): {
@@ -104,10 +96,6 @@ _TEMPLATES_BY_TIER = {
     },
     ("full-pass-caravan", 2): {
         "file": os.path.join(ASSETS_DIR, "full_pass_caravan_2nd.jpg"),
-        "box": (970, 95, 1266, 400),
-    },
-    ("full-pass-caravan", 3): {
-        "file": os.path.join(ASSETS_DIR, "full_pass_caravan_2nd.jpg"),  # placeholder -- ainda é a arte Duage
         "box": (970, 95, 1266, 400),
     },
     ("full-pass-caravan", 4): {
@@ -188,6 +176,14 @@ def generate_ticket_image_bytes(ticket, domain, lang_code="pt"):
     ou None se não houver template para o produto deste bilhete (nesse
     caso o email cai só no bloco HTML com o QR simples, como antes)."""
     slug = _product_slug_for_ticket(ticket)
+    if getattr(ticket, "batch_tier", None) == 3 and slug in ("bilhete-geral", "full-pass-caravan"):
+        from ticket_third_batch import render_third_batch_pdf
+
+        item = getattr(ticket, "order_item", None)
+        return render_third_batch_pdf(
+            ticket, domain, lang_code, bundled=slug == "full-pass-caravan",
+            price_cents=item.price_cents if item is not None else None,
+        )
     info = _template_for_ticket(ticket, slug)
     if not info or not os.path.exists(info["file"]):
         return None
