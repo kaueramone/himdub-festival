@@ -178,8 +178,8 @@ def generate_ticket_image_bytes(ticket, domain, lang_code="pt"):
     slug = _product_slug_for_ticket(ticket)
     tier = getattr(ticket, "batch_tier", None)
     third_batch = tier == 3 and slug in ("bilhete-geral", "full-pass-caravan")
-    new_weekend = tier == 2 and slug == "bilhete-fim-de-semana"
-    if third_batch or new_weekend:
+    second_batch = tier == 2 and slug in ("bilhete-fim-de-semana", "bilhete-familia")
+    if third_batch or second_batch:
         from ticket_art_pdf import render_ticket_art_pdf
 
         item = getattr(ticket, "order_item", None)

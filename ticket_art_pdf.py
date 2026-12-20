@@ -23,6 +23,7 @@ _ROOT = Path(__file__).resolve().parent
 _ART = _ROOT / "assets" / "ticket_templates"
 _COPY = json.loads((_ART / "third_batch_copy.json").read_text(encoding="utf-8"))
 _WEEKEND_COPY = json.loads((_ART / "weekend_copy.json").read_text(encoding="utf-8"))
+_FAMILY_COPY = json.loads((_ART / "family_copy.json").read_text(encoding="utf-8"))
 _LOGO = _ROOT / "static" / "icons" / "favicon.png"
 pdfmetrics.registerFont(TTFont("HimTicketBody", str(_ROOT / "static/fonts/Abel-Regular.ttf")))
 
@@ -89,7 +90,7 @@ def _message(pdf, welcome, body, left, start, width, end, *, compact=False):
         leading -= .17
         gap -= .16
     else:
-        raise ValueError("The third batch welcome text does not fit its artwork")
+        raise ValueError("The ticket welcome text does not fit its artwork")
     y = _top(start)
     for para, height in zip(paragraphs, heights):
         y += height
@@ -97,13 +98,13 @@ def _message(pdf, welcome, body, left, start, width, end, *, compact=False):
         y += gap
 
 
-def _qr(pdf, value, *, size=96, logo_modules=7):
+def _qr(pdf, value, *, size=96, logo_modules=7, center_y=158):
     qr = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_H, border=4)
     qr.add_data(value)
     qr.make(fit=True)
     matrix = qr.get_matrix()
     x = _x(637) - size / 2
-    top = _top(158) - size / 2
+    top = _top(center_y) - size / 2
     unit = size / len(matrix)
     pdf.setFillColor(_QR_INK)
     path = pdf.beginPath()
@@ -137,10 +138,17 @@ def render_ticket_art_pdf(ticket, domain, lang_code, *, slug, price_cents):
     copy = _COPY[lang]
     bundled = slug == "full-pass-caravan"
     weekend = slug == "bilhete-fim-de-semana"
+    family = slug == "bilhete-familia"
+    symbol = "Ananse Ntontan"
     art_name = "full_pass_caravan_3rd.jpg" if bundled else "full_pass_3rd.jpg"
     if weekend:
         art_name = "weekend_pass_2027.jpg"
         copy = {**copy, **_WEEKEND_COPY[lang]}
+        symbol = "Bi Nka Bi"
+    elif family:
+        art_name = "family_ticket_2027.jpg"
+        copy = {**copy, **_FAMILY_COPY[lang]}
+        symbol = "Sankofa"
     title = copy["bundle"] if bundled else copy["title"]
     buffer = io.BytesIO()
     # Retries in the email outbox must reproduce the same attachment bytes.
@@ -161,12 +169,13 @@ def render_ticket_art_pdf(ticket, domain, lang_code, *, slug, price_cents):
         _message(pdf, copy["welcome"], copy["caravan"], 25, 218, 205, 636, compact=True)
         _message(pdf, copy["welcome"], copy["paragraphs"], 269, 218, 204, 626, compact=True)
     else:
-        _header(pdf, 202, 58, 150, title, copy["tier"], "Bi Nka Bi" if weekend else "Ananse Ntontan",
+        _header(pdf, 202, 58, 150, title, copy["tier"], symbol,
                 copy["dates"], _price(price_cents, lang))
         _message(pdf, copy["welcome"], copy["paragraphs"], 137, 201, 220, 654)
 
-    qr_size, logo_modules = (104, 5) if weekend else (96, 7)
-    _qr(pdf, ticket_checkin_url(ticket, domain), size=qr_size, logo_modules=logo_modules)
+    qr_size, logo_modules = (104, 5) if weekend or family else (96, 7)
+    _qr(pdf, ticket_checkin_url(ticket, domain), size=qr_size, logo_modules=logo_modules,
+        center_y=142 if family else 158)
     y = _top(589)
     for index, note in enumerate(copy["note"]):
         y = _paragraph(pdf, note, 559, y, 392, _style(8.3, 8.7, bold=index == 0, centered=False)) + 1.4
@@ -185,6 +194,10 @@ def render_ticket_art_pdf(ticket, domain, lang_code, *, slug, price_cents):
                    _style(size, size + 2, bold=True, centered=False, color=_DARK))
     if bundled and price_cents is not None and price_cents != 30000:
         _label(pdf, _price(price_cents, lang), 36, 804, 10.3, dark=True)
+    if family and (children := getattr(ticket, "formatted_kids_names", "")):
+        _label(pdf, copy["children"], 391, 799, 8.6, bold=True, dark=True)
+        _paragraph(pdf, children, 391, _top(818), 578,
+                   _style(9.4, 10.8, centered=False, color=_DARK))
     pdf.showPage()
     pdf.save()
     return buffer.getvalue()
