@@ -83,7 +83,7 @@ _TEMPLATES = {
 # própria; um bilhete de um lote sem entrada aqui usa o template "normal"
 # de _TEMPLATES acima (mesma caixa/posição do QR, só muda o preço).
 #
-# O terceiro lote tem emissão A4 localizada em ticket_third_batch.py.
+# O terceiro lote tem emissão A4 localizada em ticket_art_pdf.py.
 # O quarto lote continua a usar a arte do segundo.
 _TEMPLATES_BY_TIER = {
     ("bilhete-geral", 2): {
@@ -176,12 +176,15 @@ def generate_ticket_image_bytes(ticket, domain, lang_code="pt"):
     ou None se não houver template para o produto deste bilhete (nesse
     caso o email cai só no bloco HTML com o QR simples, como antes)."""
     slug = _product_slug_for_ticket(ticket)
-    if getattr(ticket, "batch_tier", None) == 3 and slug in ("bilhete-geral", "full-pass-caravan"):
-        from ticket_third_batch import render_third_batch_pdf
+    tier = getattr(ticket, "batch_tier", None)
+    third_batch = tier == 3 and slug in ("bilhete-geral", "full-pass-caravan")
+    new_weekend = tier == 2 and slug == "bilhete-fim-de-semana"
+    if third_batch or new_weekend:
+        from ticket_art_pdf import render_ticket_art_pdf
 
         item = getattr(ticket, "order_item", None)
-        return render_third_batch_pdf(
-            ticket, domain, lang_code, bundled=slug == "full-pass-caravan",
+        return render_ticket_art_pdf(
+            ticket, domain, lang_code, slug=slug,
             price_cents=item.price_cents if item is not None else None,
         )
     info = _template_for_ticket(ticket, slug)

@@ -1,4 +1,4 @@
-"""Localized A4 artwork for the Full Pass and Caravan pack of the third tier."""
+"""Localized A4 artwork for festival tickets with editable text."""
 
 import io
 import json
@@ -22,6 +22,7 @@ from ticketing import ticket_checkin_url
 _ROOT = Path(__file__).resolve().parent
 _ART = _ROOT / "assets" / "ticket_templates"
 _COPY = json.loads((_ART / "third_batch_copy.json").read_text(encoding="utf-8"))
+_WEEKEND_COPY = json.loads((_ART / "weekend_copy.json").read_text(encoding="utf-8"))
 _LOGO = _ROOT / "static" / "icons" / "favicon.png"
 pdfmetrics.registerFont(TTFont("HimTicketBody", str(_ROOT / "static/fonts/Abel-Regular.ttf")))
 
@@ -96,12 +97,11 @@ def _message(pdf, welcome, body, left, start, width, end, *, compact=False):
         y += gap
 
 
-def _qr(pdf, value):
+def _qr(pdf, value, *, size=96, logo_modules=7):
     qr = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_H, border=4)
     qr.add_data(value)
     qr.make(fit=True)
     matrix = qr.get_matrix()
-    size = 96
     x = _x(637) - size / 2
     top = _top(158) - size / 2
     unit = size / len(matrix)
@@ -115,12 +115,14 @@ def _qr(pdf, value):
     # Versions 7 and above may place an alignment pattern in the centre.
     # Keep it intact, particularly if a different check-in domain lengthens the payload.
     if qr.version <= 6:
-        inset = (len(matrix) - 9) // 2
-        lower = _HEIGHT - top - (inset + 9) * unit
+        clearance = logo_modules + 2
+        inset = (len(matrix) - clearance) // 2
+        lower = _HEIGHT - top - (inset + clearance) * unit
         left = x + inset * unit
         pdf.setFillColor(_QR_PAPER)
-        pdf.rect(left, lower, 9 * unit, 9 * unit, stroke=0, fill=1)
-        pdf.drawImage(str(_LOGO), left + unit, lower + unit, 7 * unit, 7 * unit, mask="auto")
+        pdf.rect(left, lower, clearance * unit, clearance * unit, stroke=0, fill=1)
+        pdf.drawImage(str(_LOGO), left + unit, lower + unit,
+                      logo_modules * unit, logo_modules * unit, mask="auto")
 
 
 def _price(cents, lang):
@@ -130,17 +132,22 @@ def _price(cents, lang):
     return f"€{amount}" if lang == "en" else f"{amount.replace('.', ',')} €"
 
 
-def render_third_batch_pdf(ticket, domain, lang_code, *, bundled, price_cents):
+def render_ticket_art_pdf(ticket, domain, lang_code, *, slug, price_cents):
     lang = lang_code if lang_code in _COPY else "en"
     copy = _COPY[lang]
-    art = _ART / ("full_pass_caravan_3rd.jpg" if bundled else "full_pass_3rd.jpg")
+    bundled = slug == "full-pass-caravan"
+    weekend = slug == "bilhete-fim-de-semana"
+    art_name = "full_pass_caravan_3rd.jpg" if bundled else "full_pass_3rd.jpg"
+    if weekend:
+        art_name = "weekend_pass_2027.jpg"
+        copy = {**copy, **_WEEKEND_COPY[lang]}
     title = copy["bundle"] if bundled else copy["title"]
     buffer = io.BytesIO()
     # Retries in the email outbox must reproduce the same attachment bytes.
     pdf = canvas.Canvas(buffer, pagesize=(_WIDTH, _HEIGHT), pageCompression=1, lang=lang, invariant=True)
     pdf.setTitle(f"{title} | HIM Dub Festival 2027")
     pdf.setAuthor("HIM Dub Festival")
-    pdf.drawImage(str(art), _MARGIN, _MARGIN, _ART_WIDTH, _ART_HEIGHT)
+    pdf.drawImage(str(_ART / art_name), _MARGIN, _MARGIN, _ART_WIDTH, _ART_HEIGHT)
 
     if bundled:
         # The approved artwork shows the two advertised components. If pricing
@@ -154,11 +161,12 @@ def render_third_batch_pdf(ticket, domain, lang_code, *, bundled, price_cents):
         _message(pdf, copy["welcome"], copy["caravan"], 25, 218, 205, 636, compact=True)
         _message(pdf, copy["welcome"], copy["paragraphs"], 269, 218, 204, 626, compact=True)
     else:
-        _header(pdf, 202, 58, 150, title, copy["tier"], "Ananse Ntontan",
+        _header(pdf, 202, 58, 150, title, copy["tier"], "Bi Nka Bi" if weekend else "Ananse Ntontan",
                 copy["dates"], _price(price_cents, lang))
         _message(pdf, copy["welcome"], copy["paragraphs"], 137, 201, 220, 654)
 
-    _qr(pdf, ticket_checkin_url(ticket, domain))
+    qr_size, logo_modules = (104, 5) if weekend else (96, 7)
+    _qr(pdf, ticket_checkin_url(ticket, domain), size=qr_size, logo_modules=logo_modules)
     y = _top(589)
     for index, note in enumerate(copy["note"]):
         y = _paragraph(pdf, note, 559, y, 392, _style(8.3, 8.7, bold=index == 0, centered=False)) + 1.4
